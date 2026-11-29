@@ -75,7 +75,7 @@ Add files with **Attach files**, by pasting, or by dropping them onto the conver
 | Upload per person per day | 2 GB |
 | Voice message length | 300 seconds |
 
-Chat files are private to the conversation and never appear in [Drive](/drive-overview). **Shared files** in the conversation details lists the latest 200 files.
+Chat files are private to the conversation and never appear on [Disk](/drive-overview). **Shared files** in the conversation details lists the latest 200 files.
 
 Use **Record a voice message** when the message box is empty. The recipient can play it at 1×, 1.5× or 2× speed.
 

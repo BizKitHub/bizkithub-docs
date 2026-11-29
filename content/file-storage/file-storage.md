@@ -6,18 +6,18 @@ published_at: "2026-04-24T06:57:26.136Z"
 ---
 
 
-File storage
-============
+Disk
+====
 
-The storage is a central place where an organization stores all its files — contracts, invoices, images, PDF attachments, company documentation, and anything else it needs to share within the team. The `/drive` module functions as a classic file browser similar to Finder in macOS or File Explorer in Windows, making its operation intuitive for most users from day one. The storage also serves as an invisible foundation for other parts of the system. Images from product galleries, PDFs of generated contracts, uploaded complaint documents, and contact avatar photos are physically stored here. Each organization has its own isolated space, which other organizations cannot see.
+Disk is the organisation's shared home for company data: contracts, invoices, images, PDF attachments, company documentation and anything else the team needs to share. BizKitHub manages it for you. Everything the platform stores for the organisation lives on Disk, including the files you upload, generated invoices, e-mail attachments, product images and backups. The `/drive` module works as a classic file browser similar to Finder in macOS or File Explorer in Windows, so most users find their way around from day one. Disk is also the invisible foundation for other parts of the system. Images from product galleries, PDFs of generated contracts, uploaded complaint documents and contact avatar photos are stored here. Each organisation has its own isolated Disk, which other organisations cannot see.
 
 ## Browsing Content
 
-The storage has a tree structure similar to a classic filesystem. The main part of the page displays the currently open folder with its subfolders and files, above which is the **breadcrumb navigation** showing the path to the root. You enter a folder by clicking on its name, go up one level by clicking in the breadcrumb navigation, and reach the root by clicking on *Home*. Each folder displays summary statistics that help quickly estimate its scope. **Number of files** is calculated recursively, including all subfolders. **Total size** is presented in a human-readable format (e.g., `1.5 MB`, `320 KB`). **Number of direct items** indicates how many subfolders and files are directly within this folder without nested levels.
+Disk has a tree structure similar to a classic filesystem. The main part of the page displays the currently open folder with its subfolders and files, above which is the **breadcrumb navigation** showing the path to the root. You enter a folder by clicking on its name, go up one level by clicking in the breadcrumb navigation, and reach the root by clicking on *Home*. Each folder displays summary statistics that help quickly estimate its scope. **Number of files** is calculated recursively, including all subfolders. **Total size** is presented in a human-readable format (e.g., `1.5 MB`, `320 KB`). **Number of direct items** indicates how many subfolders and files are directly within this folder without nested levels.
 
 ## File Organization
 
-The system recommends thematic organization by content — typically, a tree structure emerges with main branches like `contracts/`, `invoices/`, `marketing/`, and so on, which are further divided by year or type. The specific arrangement is entirely up to the user, and the system does not restrict it in any way. File naming is automatically sanitized to remain consistent across the storage. Names are converted to ASCII (i.e., diacritics are removed), converted to lowercase, and spaces are replaced with hyphens. Special characters such as `/`, `\`, `:`, `?`, `*`, `"`, `<`, `>`, `|` are automatically removed because they would interfere with the file path. Each name must be **unique within a single folder**.
+The system recommends thematic organization by content — typically, a tree structure emerges with main branches like `contracts/`, `invoices/`, `marketing/`, and so on, which are further divided by year or type. The specific arrangement is entirely up to the user, and the system does not restrict it in any way. File naming is automatically sanitized to remain consistent across Disk. Names are converted to ASCII (i.e., diacritics are removed), converted to lowercase, and spaces are replaced with hyphens. Special characters such as `/`, `\`, `:`, `?`, `*`, `"`, `<`, `>`, `|` are automatically removed because they would interfere with the file path. Each name must be **unique within a single folder**.
 
 > 💡 We recommend using the date in `YYYY-MM-DD` format in the file name (e.g., `invoice-2026-04-23.pdf`). Files will then naturally sort chronologically, and finding a specific document will be faster.
 
@@ -30,7 +30,7 @@ Clicking on a file opens a panel with its metadata and available actions. The di
 Files can be uploaded in three equivalent ways. The **Upload** button opens a standard file selection dialog. Drag & drop works directly from the computer's desktop into the browser window. When multiple files are selected at once, uploads run in parallel, progress is displayed in the bottom right corner, and upon completion, the files automatically appear in the folder.
 
 - **Maximum single file size** — usually 100 MB, the limit can be adjusted in organization settings.
-- **Storage cap**: all files of the organisation (Drive, attachments, images and backups) share one storage, capped at 100 GB without a storage plan, or at the included storage of the plan + 20 %. A new upload, copy or file received through a public file request that would exceed the cap is refused with the error code `PUBLIC_STORAGE_LIMIT_REACHED`. Files the platform generates itself, such as invoices and e-mails, are still stored, and existing files stay available. See [Storage cap](/backup-service#storage-cap).
+- **Disk capacity**: all files of the organisation (uploads, attachments, images and backups) live on Disk, which is capped at 100 GB without a Disk plan, or at the capacity included in the plan + 20 %. A new upload, copy or file received through a public file request that would exceed the cap is refused with the error code `PUBLIC_STORAGE_LIMIT_REACHED`. Files the platform generates itself, such as invoices and e-mails, are still stored, and existing files stay available. See [Disk capacity](/backup-service#disk-capacity).
 - **Supported types** — any binary files, including PDFs, images, documents, archives, and videos.
 - **Security check** — the MIME type is detected from the actual file content, not just the extension, so renaming `.exe` to `.pdf` will not trick the system.
 
@@ -64,7 +64,7 @@ For quick content viewing, a built-in viewer is used, which opens the file direc
 
 ## Permissions
 
-Access to storage is managed at the organization membership level. Organization members have full access to all folders, while guests and customers only see files that have been explicitly shared with them. Administrators can manage folder structure and delete files. All deletion and renaming operations are recorded in the organization's audit log, making it possible to trace who manipulated a file and when.
+Access to Disk is managed at the organization membership level. Organization members have full access to all folders, while guests and customers only see files that have been explicitly shared with them. Administrators can manage folder structure and delete files. All deletion and renaming operations are recorded in the organization's audit log, making it possible to trace who manipulated a file and when.
 
 ## Additional Features
 
@@ -77,5 +77,5 @@ Access to storage is managed at the organization membership level. Organization 
 
 - Organize files into **logical folders** by document type and period, as searching later will be easier.
 - For bulk downloading of documents (e.g., all invoices for a given month), use **Download Folder as ZIP** to get a complete package with one click.
-- Upload files with a **descriptive name**; automatic sanitization will then maintain a consistent format across the storage.
+- Upload files with a **descriptive name**; automatic sanitization will then maintain a consistent format across Disk.
 - Always keep sensitive documents such as contracts or payslips as **private**.

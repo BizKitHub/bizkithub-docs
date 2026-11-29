@@ -9,7 +9,7 @@ published_at: "2026-11-24T00:00:00.000Z"
 Usage and plan limits
 =====================
 
-Every organisation runs on a plan. A plan includes an allowance for each metered resource, such as storage, API requests or e-mails sent. The **Usage** page shows how much of each allowance you have used in the current billing period, how usage developed day by day, and what any usage above the allowance costs.
+Every organisation runs on a plan. A plan includes an allowance for each metered resource, such as Disk capacity, API requests or e-mails sent. The **Usage** page shows how much of each allowance you have used in the current billing period, how usage developed day by day, and what any usage above the allowance costs.
 
 Usage above an allowance is called **overage**. It is billed in whole packages: if a plan includes 10 000 e-mails and the package size is 1 000, then 10 250 sent e-mails count as one package of overage.
 
@@ -22,7 +22,7 @@ Usage above an allowance is called **overage**. It is billed in whole packages: 
 
 | Metric | What is counted | How it accumulates |
 |---|---|---|
-| **Storage** | Space occupied by all files of the organisation: attachments, product images, e-mails, documents. | A daily snapshot of the total; deleting files lowers it. |
+| **Disk** | Space occupied by all files on the organisation Disk: attachments, product images, e-mails, documents. | A daily snapshot of the total; deleting files lowers it. |
 | **API requests** | Authenticated requests to the public API made with your organisation's API keys. | Summed over the billing period. |
 | **AI tokens** | Text processed by AI features in your organisation, measured in tokens. | Summed over the billing period. |
 | **Emails sent** | E-mails sent by the organisation. | Summed over the billing period. |
@@ -60,7 +60,7 @@ The Enterprise plan has individual limits and a contractual price, so it appears
 **Settings → Tariff** gives the full picture of your plan:
 
 - **Current plan**, **Effective price** (the catalogue price, or your discounted or custom price), **Active from**, **Active until** and **Paid until** with the number of days left.
-- **Resources & Limits**: used against limit for products, orders per month, storage, AI tokens per month, API requests per month, e-mails per month, members, customers and forms. Products, members, customers, forms and storage are running totals; the other limits restart every month.
+- **Resources & Limits**: used against limit for products, orders per month, Disk, AI tokens per month, API requests per month, e-mails per month, members, customers and forms. Products, members, customers, forms and Disk are running totals; the other limits restart every month.
 - **Usage History**: monthly counters for the last 12 months. Months without usage show zero.
 
 Each resource carries a status badge:
@@ -83,7 +83,7 @@ Your plan is assigned and changed by BizKitHub; the tab reads "Managed by system
 
 ## Examples
 
-- **Storage close to the limit.** The Storage card shows 4.7 GB of 5 GB and the badge **Critical**. Delete old e-mail attachments or unused product images, or ask for a larger plan before the next uploads push you into overage.
+- **Disk close to the limit.** The Disk card shows 4.7 GB of 5 GB and the badge **Critical**. Delete old e-mail attachments or unused product images, or ask for a larger plan before the next uploads push you into overage.
 - **A traffic spike on the API.** The API requests chart jumps above the dashed line for three days after you connected a new storefront. Check that the storefront caches product data instead of requesting it on every page view.
 - **Overage already charged.** **Overage this month** shows an amount and the Emails sent card shows "+1 250" over the limit. With a package size of 1 000, that is two packages; the **Pricing** tab shows the price per package.
 

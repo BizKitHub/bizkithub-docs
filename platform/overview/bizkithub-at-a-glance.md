@@ -31,7 +31,7 @@ This page explains what the platform covers, how the parts fit together and wher
 <tr><td>CRM</td><td>One record per customer or company with the full history: orders, invoices, e-mails, tickets, bookings and forms. Calendar and bookings, help desk tickets, projects and time tracking.</td></tr>
 <tr><td>Finance</td><td>Invoices and credit notes, online payment gateways, bank account synchronisation and payment matching, contracts, VAT and accounting.</td></tr>
 <tr><td>Communication</td><td>Transactional e-mail with templates and layouts, newsletters, notifications and team chat.</td></tr>
-<tr><td>Content</td><td>Posts with categories, tags and translations, RSS feeds, file storage, glossary and knowledge base.</td></tr>
+<tr><td>Content</td><td>Posts with categories, tags and translations, RSS feeds, Disk, glossary and knowledge base.</td></tr>
 <tr><td>System</td><td>Organisation settings, members and permissions, API keys, system log, analytics, automation and smart locks.</td></tr>
 </tbody>
 </table>

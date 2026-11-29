@@ -41,7 +41,7 @@ A switch at the top allows you to toggle the preview between **desktop** (standa
 The following variables can be used in the layout:
 
 - **`htmlBody`** — a mandatory placeholder where the content of a specific message is inserted. A layout without this variable would prevent any email from being displayed.
-- **`logoUrl`** — the URL address of the organization's logo. An image uploaded in the storage module will be automatically propagated here.
+- **`logoUrl`** — the URL address of the organization's logo. An image uploaded to Disk will be automatically propagated here.
 - **`footer`** — footer text (HTML). Used for contact details, legal clauses, social media links, and the mandatory unsubscribe link for marketing messages.
 
 A detailed description and an example value are displayed for each variable in the editor.

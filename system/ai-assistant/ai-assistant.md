@@ -28,7 +28,7 @@ While Kit works, the chat shows each step, for example **Browsing orders** or **
 
 ### What Kit can see
 
-Kit reads orders, invoices, contacts, products, calendar events, e-mails, issues, files in Drive, the activity history, dashboard statistics, organisation settings and the documentation. Each source requires the same permission as the module itself. A member without the **Contacts** permission gets a Kit that cannot look up contacts; a Root member gets a Kit that can read everything. See [Members, roles and permissions](/team).
+Kit reads orders, invoices, contacts, products, calendar events, e-mails, issues, files on Disk, the activity history, dashboard statistics, organisation settings and the documentation. Each source requires the same permission as the module itself. A member without the **Contacts** permission gets a Kit that cannot look up contacts; a Root member gets a Kit that can read everything. See [Members, roles and permissions](/team).
 
 ### What Kit can do
 

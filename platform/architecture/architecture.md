@@ -30,7 +30,7 @@ Features are grouped into modules that follow the main menu of the administratio
 <tr><td>CRM</td><td>Contacts, calendar and bookings, tickets, forms, projects, time tracking</td></tr>
 <tr><td>Finance</td><td>Invoices, payment gateways, bank transactions, contracts, VAT, accounting</td></tr>
 <tr><td>Communication</td><td>E-mail, templates and layouts, newsletters, notifications, team chat</td></tr>
-<tr><td>Content</td><td>Posts and categories, RSS feeds, file storage, glossary, knowledge base</td></tr>
+<tr><td>Content</td><td>Posts and categories, RSS feeds, Disk, glossary, knowledge base</td></tr>
 <tr><td>System</td><td>Organisation settings, members and permissions, API keys, system log, analytics, smart locks and IoT</td></tr>
 </tbody>
 </table>
