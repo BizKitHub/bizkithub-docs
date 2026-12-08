@@ -33,7 +33,7 @@ Operational parameters of the e-shop and communication.
 
 - **Emails** and SMTP — host, port, login name, and password for transactional emails. Port `587` for STARTTLS, port `465` for implicit SSL. A second, separate SMTP server can be configured for marketing bulk mailings (dedicated IP reputation).
 - **Orders** — default return strategy (`credit` — credit, `cash` — bank transfer with credit note, `none` — no return), automatic credit note generation mode, BCC emails for internal notifications about order status changes.
-- **Newsletter** — master switch for automatic digest, interval in days (default 14), subject template with Handlebars variables (`{{ postCount }}`, `{{ intervalDays }}`), introductory HTML text, language, and maximum number of articles in one batch.
+- **Newsletter** — master switch for automatic digest, schedule (either an interval in days, default 14, or fixed weekdays and a time in the organization timezone, e.g. every Monday at 05:10), subject template with Handlebars variables (`{{ postCount }}`, `{{ intervalDays }}`), introductory HTML text, language, and maximum number of articles in one batch.
 - **Payment methods** — enabling recurring payments via Comgate gateway (subscription billing, card tokenization), default customer credit expiration in days.
 
 ### System

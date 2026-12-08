@@ -33,7 +33,7 @@ Parameters for daily e-shop operation and customer communication.
 
 - **Emails / SMTP** — sending server configuration, separate settings for transactional and marketing emails, custom HTML template (layout) and footer
 - **Orders** — default return strategy (credit / cash / none), credit note accounting mode, internal BCC emails for notifications
-- **Newsletter** — enabling automatic digest, interval in days, subject template, language, and maximum number of articles per batch
+- **Newsletter** — enabling automatic digest, schedule (interval in days or fixed weekdays and time), subject template, language, and maximum number of articles per batch
 - **Payment Methods** — activation of recurring payments (Comgate), default customer credit expiration
 
 ### System
