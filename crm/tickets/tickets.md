@@ -44,6 +44,8 @@ Each ticket has two participants with distinct roles. **Reporter** is the person
 
 > 💡 The reporter is typically an external contact (customer), while the assignee is always an internal team member. In the detail view, both roles are displayed side-by-side with clear labeling to avoid confusion in communication.
 
+Tickets created from e-mail sent to a member's personal address on `in.bizkithub.com` are assigned to that member automatically, and replies can go out on the member's behalf. See [Incoming e-mail](/incoming-email).
+
 ## Creating a New Ticket
 
 The **Add** button opens a form with a mandatory subject and an optional description (supporting formatting — bold text, bullet points, links). You can pre-fill the reporter and assignee, enter a parent key to create a sub-task, and insert internal notes visible only to the team. After submission, the system assigns a key within the project (e.g., `PROJ-124`) and initiates an AI workflow (see below), which can enrich the ticket proposal with classification, a suggested response, or a recommended resolver.

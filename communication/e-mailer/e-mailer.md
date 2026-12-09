@@ -117,3 +117,13 @@ The Emailer is a first-class citizen of the platform: any module that needs to s
 - **API integration.** External systems trigger sends via the public API using an API key.
 - **Templates.** Every message is formatted through a locale- and organisation-aware template so branding stays consistent.
 - **Reporting.** Delivery metrics feed the analytics module — bounce rate, open rate (when tracking is enabled), retry count per organisation.
+
+## Incoming e-mail
+
+The Emailer also receives mail. Every organisation and every member has
+an address on `in.bizkithub.com`; you redirect your mailboxes there and
+each message becomes a ticket automatically. See
+[Incoming e-mail](/incoming-email) for the address rules and the
+processing steps, and
+[Forwarding a mailbox to BizKitHub](/incoming-email-forwarding) for the
+setup.
