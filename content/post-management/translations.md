@@ -1,12 +1,7 @@
 ---
 id: "rjUkyo20qm6giz7b"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "translations"
-  - "i18n"
-  - "multilingual"
-tags: ["type-concept"]
+tags: ["type-concept", "posts", "translations", "i18n", "multilingual"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

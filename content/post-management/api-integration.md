@@ -1,12 +1,7 @@
 ---
 id: "K1v2C8bR5ZyOImSl"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "api"
-  - "integration"
-  - "developers"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "api", "integration", "developers"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

@@ -1,11 +1,7 @@
 ---
 id: "L4A7MK08O316Loie"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "comments"
-  - "moderation"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "comments", "moderation"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

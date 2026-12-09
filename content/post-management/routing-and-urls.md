@@ -1,12 +1,7 @@
 ---
 id: "frpJD26Ft94icO9q"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "routing"
-  - "urls"
-  - "seo"
-tags: ["type-concept"]
+tags: ["type-concept", "posts", "routing", "urls", "seo"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

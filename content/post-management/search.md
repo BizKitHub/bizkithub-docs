@@ -1,11 +1,7 @@
 ---
 id: "JO5C15Y6Vo75f4o2"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "search"
-  - "fulltext"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "search", "fulltext"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

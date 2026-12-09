@@ -1,13 +1,7 @@
 ---
 id: "rY0HqzP24Q9E9T4y"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "git"
-  - "import"
-  - "export"
-  - "markdown"
-tags: ["type-guide"]
+tags: ["type-guide", "posts", "git", "import", "export", "markdown"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

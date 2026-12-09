@@ -1,11 +1,7 @@
 ---
 id: "7AiWSws240ZVG908"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "editor"
-  - "authoring"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "editor", "authoring"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

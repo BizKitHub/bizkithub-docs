@@ -1,11 +1,7 @@
 ---
 id: "GzhGPB4E7v4Ic4PZ"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "feedback"
-  - "ratings"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "feedback", "ratings"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

@@ -1,12 +1,7 @@
 ---
 id: "rtYLYMwbHUtPthtd"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "history"
-  - "versioning"
-  - "audit"
-tags: ["type-concept"]
+tags: ["type-concept", "posts", "history", "versioning", "audit"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

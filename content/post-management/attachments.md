@@ -1,11 +1,7 @@
 ---
 id: "5Rt8C6u8oCel3ixj"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "attachments"
-  - "downloads"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "attachments", "downloads"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

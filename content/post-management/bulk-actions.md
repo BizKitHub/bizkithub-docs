@@ -1,11 +1,7 @@
 ---
 id: "LryMs9c60DbO1VLL"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "bulk"
-  - "operations"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "bulk", "operations"]
 published_at: "2026-08-02T15:04:31.134Z"
 ---
 

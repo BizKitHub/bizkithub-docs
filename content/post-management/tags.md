@@ -1,11 +1,7 @@
 ---
 id: "1vm7Hi745ts1I5EK"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "tags"
-  - "taxonomy"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "tags", "taxonomy"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

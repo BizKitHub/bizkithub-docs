@@ -1,11 +1,7 @@
 ---
 id: "nP2Ntxc77HPUxY90"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "authors"
-  - "attribution"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "authors", "attribution"]
 published_at: "2026-08-02T17:10:52.383Z"
 ---
 

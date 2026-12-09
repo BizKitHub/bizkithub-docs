@@ -1,11 +1,7 @@
 ---
 id: "oAyca6k9L3kqPMI5"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "ai"
-  - "automation"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "ai", "automation"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

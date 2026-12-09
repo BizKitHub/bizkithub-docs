@@ -1,11 +1,7 @@
 ---
 id: "CA18TnUFnOT01x8L"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "pdf"
-  - "export"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "pdf", "export"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

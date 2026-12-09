@@ -1,12 +1,7 @@
 ---
 id: "rxaPn255Qwa6XVQj"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "publishing"
-  - "scheduling"
-  - "visibility"
-tags: ["type-concept"]
+tags: ["type-concept", "posts", "publishing", "scheduling", "visibility"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 

@@ -1,12 +1,7 @@
 ---
 id: "rnK9wfhIJavPB6WQ"
 category: "content/post-management"
-tags:
-  - "posts"
-  - "images"
-  - "gallery"
-  - "ai"
-tags: ["type-overview"]
+tags: ["type-overview", "posts", "images", "gallery", "ai"]
 published_at: "2026-08-02T17:11:10.179Z"
 ---
 
