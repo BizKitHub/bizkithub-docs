@@ -172,36 +172,51 @@ instructions for each provider are in
 The latest received messages of a member are visible to the member
 themselves and to members with the permission to manage the team.
 
+## Where customer answers go
+
+Every e-mail a customer receives about a ticket (the confirmation that
+the request was received, every reply from the ticket and the list of
+their tickets) carries one reply address: your organisation address
+`{org-slug}@in.bizkithub.com`. When the customer clicks **Reply**, the
+answer comes to BizKitHub and is added to the ticket, whether or not you
+have redirected your own mailbox. The assignee and the watchers of the
+ticket are notified about the new answer as usual.
+
+The sender name and sender address do not change: customers still see
+your organisation (or the member, see below) as the sender, and the
+delivery checks of your domain keep passing.
+
+Automatic answers, such as an out-of-office reply, are stored on the
+ticket for context but do not reopen it and do not send any
+notification.
+
+Team members who receive a copy of a reply keep your organisation
+address as the reply address, so their own answer to a notification is
+not mistaken for an answer from the customer.
+
 ## Replying on behalf of the member
 
 Replies to customers are sent from your organisation's sender address
-with your organisation's name, and replies come back to the
-organisation. When you turn on **Reply to customers on behalf of the
-member** in **Settings → E-mails → Incoming**, a reply from a ticket
-goes out in the name of a specific person instead:
+with your organisation's name. When you turn on **Reply to customers on
+behalf of the member** in **Settings → E-mails → Incoming**, a reply
+from a ticket goes out in the name of a specific person instead:
 
 | Header | Default | On behalf of the member |
 |---|---|---|
 | Sender name | `Your company` | `Jan Klér \| Your company` |
 | Sender address | Organisation sender address | Organisation sender address (unchanged) |
-| Reply-To | Organisation address | The member's own e-mail **and** their member address |
+| Reply address | `{org-slug}@in.bizkithub.com` | `{org-slug}@in.bizkithub.com` (unchanged) |
 
-The customer sees who is handling the request and their answer goes
-straight to that person. Because the member address is also in
-Reply-To, the answer is added to the ticket even if the member has not
-redirected their mailbox. If they have, the duplicate check stores the
-answer once.
+The customer sees who is handling the request, and their answer is
+added to the ticket like any other.
 
 The reply is sent on behalf of the **author of the reply** when they are
 an active member. Replies written by the assistant or by an automation
 are sent on behalf of the **ticket assignee**. When there is no active
 member to send on behalf of, the default organisation identity is used.
 
-The sender address never changes, so the delivery checks of your
-domain keep passing. Team members who receive a copy of the reply keep
-the organisation identity, so nobody receives a message whose Reply-To
-points at themselves. Only an organisation administrator can change
-this setting.
+Team members who receive a copy of the reply keep the organisation
+identity. Only an organisation administrator can change this setting.
 
 ## Own inbound-mail account (legacy)
 
