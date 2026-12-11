@@ -190,9 +190,10 @@ Automatic answers, such as an out-of-office reply, are stored on the
 ticket for context but do not reopen it and do not send any
 notification.
 
-Team members who receive a copy of a reply keep your organisation
-address as the reply address, so their own answer to a notification is
-not mistaken for an answer from the customer.
+Team members who receive a copy of a reply get the same reply address.
+When they answer the notification, their answer is added to the ticket
+and the rest of the team is notified, but it is never sent to the
+customer. To answer the customer, reply from the ticket.
 
 ## Replying on behalf of the member
 
