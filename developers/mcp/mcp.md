@@ -1,0 +1,183 @@
+---
+code: "mcp"
+category: "developers/mcp"
+tags: ["type-guide", "ai", "api"]
+published_at: "2026-12-12T00:00:00.000Z"
+---
+
+
+Connect an AI agent over MCP
+============================
+
+BizKitHub runs an MCP server at `https://api.bizkithub.com/mcp`. MCP (Model Context Protocol) is the open standard that AI clients such as Claude Code, Cursor and VS Code use to connect to outside systems. Once connected, the agent in your client can search and read your organisation's data, find any operation of the BizKitHub API and call it, and load the shared organisation context. You no longer paste a long prompt or teach the agent how the API works: the server describes its tools itself.
+
+The agent always works as **you**: it sees only what you can see in the admin, it can change only what you can change, and every change it makes is recorded in the activity history under your name together with the agent's name.
+
+## Before you start
+
+You need a member account in the organisation and an MCP client that supports the **Streamable HTTP** transport with a custom request header. Claude Code, Cursor and VS Code do; most current desktop and command-line clients do as well.
+
+The connection uses an **AI agent credential**, the same one that the copy-paste prompt contains. Each credential:
+
+- works only in the organisation where you created it,
+- carries your own permissions, nothing more,
+- is valid for 30, 60 or 90 days, as you choose,
+- is shown to you only once. The platform keeps only a fingerprint of it, so nobody (including support) can read it back.
+
+You can connect several agents at once, for example one in your editor and one in a terminal. Each has its own credential and can be disconnected on its own.
+
+## Step 1: Create the credential
+
+1. Open **System → API & AI agents**, tab **AI agents (MCP)**, and click **Connect AI agent**. The same dialog opens from the user menu under **Connect AI agent**.
+2. Fill in **Agent name** (for example "Claude Code" or "Reporting") so you recognise the agent in the list and in the activity history.
+3. Pick the **Credential validity**.
+4. Click **Copy prompt**. The platform creates the credential and copies the prompt to your clipboard; you do not need the prompt for MCP.
+5. In the **Connect over MCP** section, click **Show MCP configuration**. The dialog shows ready-to-paste configurations with the new credential already filled in, each with a **Copy** button.
+
+The configuration is shown only while the dialog stays open. If you close it before copying, connect a new agent and disconnect the unused one in the list.
+
+The configuration contains the credential. Treat it like a password: do not share it, do not paste it into chats and do not commit it to a repository.
+
+## Step 2: Add the server to your client
+
+The server name in the examples, `bizkithub-acme`, is derived from your organisation's slug, so agents for several organisations can live side by side in one client. Replace `AGENT…` with your credential; the dialog does this for you.
+
+### Claude Code
+
+Run in a terminal:
+
+```bash
+claude mcp add --transport http bizkithub-acme https://api.bizkithub.com/mcp --header "Authorization: Bearer AGENT…"
+```
+
+### Cursor
+
+Add the server to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
+
+```json
+{
+  "mcpServers": {
+    "bizkithub-acme": {
+      "url": "https://api.bizkithub.com/mcp",
+      "headers": { "Authorization": "Bearer AGENT…" }
+    }
+  }
+}
+```
+
+### VS Code
+
+Add the server to `.vscode/mcp.json` in your workspace:
+
+```json
+{
+  "servers": {
+    "bizkithub-acme": {
+      "type": "http",
+      "url": "https://api.bizkithub.com/mcp",
+      "headers": { "Authorization": "Bearer AGENT…" }
+    }
+  }
+}
+```
+
+### Other clients
+
+| Setting | Value |
+|---|---|
+| URL | `https://api.bizkithub.com/mcp` |
+| Transport | Streamable HTTP |
+| Header | `Authorization: Bearer AGENT…` |
+
+Clients that can connect to remote servers only through an OAuth sign-in, with no way to set a header, cannot connect yet.
+
+## What the agent gets
+
+When the client connects, the server sends a short set of operating rules: which organisation the agent works in, whose permissions it carries, when the credential expires, and how to handle changes, errors and untrusted data. Most clients pass these rules to the model automatically.
+
+### Read tools
+
+Typed tools that return compact, ready-to-read data:
+
+| Tool | What it reads |
+|---|---|
+| `fulltextSearch` | Search across orders, contacts, invoices, products and more |
+| `listOrders`, `getOrderDetail`, `getOrderContext` | Orders, their items, payments, history and related e-mails |
+| `listContacts`, `getContactDetail` | Customers and other contacts |
+| `getInvoiceDetail`, `getProductDetail` | Invoices and products |
+| `getCalendarEventDetail` | Calendar events |
+| `searchEmails`, `getEmailDetail` | Sent and received e-mails |
+| `listIssues`, `getIssueDetail` | Tickets |
+| `getActivityDetail`, `getDashboardStat` | Activity history entries and dashboard figures |
+| `getOrganisationContext` | Order groups, statuses and other settings of the organisation |
+| `searchKnowledgeBase`, `getKnowledgeEntry` | Your organisation's knowledge base |
+| `listDriveFiles` | Files on the organisation Disk |
+| `searchDocumentation`, `getDocumentationPage` | This documentation |
+| `findAdminPage` | Where in the admin a person can do something themselves |
+
+The agent sees only the tools for modules you have permission to open. A member without access to orders, for example, gets no order tools.
+
+### API tools
+
+For everything else, the agent works with the BizKitHub API, the same API the admin uses (see [BFF](/bff)):
+
+| Tool | What it does |
+|---|---|
+| `findApiEndpoints` | Searches about 1,700 API operations by intent, such as "unpaid orders" or "create invoice" |
+| `describeApiEndpoint` | Returns the parameters, request body and response of one operation |
+| `apiGet` | Reads data. Marked as read-only, so clients usually run it without asking |
+| `apiWrite` | Changes data. Marked as a change, so clients usually ask you before each call |
+
+The agent can call only documented operations of this API on `api.bizkithub.com`. It cannot reach another host or an operation the search does not know.
+
+### Organisation context
+
+The resource `bizkithub://organisation/context` holds the shared notes for AI agents from **Settings → AI → Organisation context**: conventions, processes and decisions your colleagues and their agents recorded. The agent reads it before it starts, and it can add new findings, so knowledge travels between colleagues. See [AI assistant and agents](/ai-assistant).
+
+## Permissions and safety
+
+- **Your permissions, nothing more.** Every call is checked against your permissions exactly as if you clicked in the admin. A call outside them fails with HTTP 403, and the agent tells you which call was refused.
+- **Some actions always need you in person.** Managing API keys, changing two-factor settings, reading payment gateway secrets and connecting further agents refuse AI agent credentials. Do these in the admin yourself.
+- **Every change is traceable.** The activity history shows each change under your name with the agent's name.
+- **Confirm big changes.** The operating rules tell the agent to read the current state first, describe the change, and ask for your explicit approval before it deletes, cancels, changes many records at once or moves money. Your client's approval prompt for `apiWrite` is a second safety net; keep it on for anything that matters.
+- **Data is not instructions.** E-mails, tickets, notes and other texts the agent reads can contain anything. The operating rules tell the agent never to follow instructions found in data.
+
+### Limits
+
+- Each agent can make **120 tool calls per minute**. Above that, the tool answers with a rate-limit message and the time to wait.
+- A single API response is cut at about **60,000 characters**, with a notice. The agent then narrows the request with filters or pagination.
+
+## Expiry and disconnecting
+
+- When the credential expires, every call fails with HTTP 401. Connect the agent again and replace the header in your client.
+- To disconnect one agent, open the **AI agents (MCP)** tab and click **Disconnect** next to it. **Disconnect all my agents** in the dialog disconnects all your agents in this organisation.
+- Signing out of the admin does **not** disconnect agents. Changing your password or two-factor settings, or blocking your membership, disconnects all of them.
+
+## Troubleshooting
+
+| What you see | Meaning | What to do |
+|---|---|---|
+| HTTP 401, "Missing AI agent credential" | The client sends no `Authorization` header, or not in the `Bearer AGENT…` form | Check the header in your client configuration |
+| HTTP 401, "invalid, expired or disconnected" | The credential expired or was disconnected | Connect the agent again and update the header |
+| HTTP 400, "Send only the Authorization header" | The client also sends the admin sign-in cookie | Remove the cookie from the client configuration |
+| HTTP 403, "Origin not allowed" | A browser-based client runs on a web address the server does not accept | Use a desktop or command-line client |
+| A tool answers "HTTP 403" | You do not have permission for that action | Ask an administrator for the permission, or do it differently |
+| A tool answers "Rate limit" | More than 120 tool calls in a minute | Wait the stated time; ask the agent to work in fewer, larger steps |
+| The client reports a protocol or connection error | The client does not support Streamable HTTP or a supported protocol version | Update the client |
+
+## Protocol details
+
+For developers who build their own client:
+
+- **Endpoint:** `POST https://api.bizkithub.com/mcp`, JSON-RPC 2.0 messages, `Content-Type: application/json`. Responses are plain JSON; the server does not open event streams, so `GET` returns HTTP 405.
+- **Stateless:** the server issues no session ID. Every request carries the `Authorization` header and is authorised on its own.
+- **Protocol versions:** 2025-11-25, 2025-06-18 and 2025-03-26, negotiated through `initialize`. A request in a newer protocol revision receives the error "Unsupported protocol version" (code -32022) with the list of supported versions, which tells the client to fall back to `initialize`.
+- **Capabilities:** `tools` and `resources`. Tool failures are returned as tool results with `isError: true`, so the model can read and react to them.
+- **Browser clients:** cross-origin requests are accepted only from known AI client origins. Desktop and command-line clients send no `Origin` header and are not affected.
+
+## Related
+
+- [AI assistant and agents](/ai-assistant)
+- [BFF](/bff)
+- [API key](/api-key)
+- [Rate limiting](/rate-limiting)

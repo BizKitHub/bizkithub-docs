@@ -62,19 +62,22 @@ Each member can send a limited number of AI requests within a short window and w
 
 For larger tasks you can connect an AI client that runs on your own computer, such as an AI coding assistant. Unlike Kit, such an agent works across the whole BizKitHub API, can change data and uses your own AI subscription. That makes it the right tool for bulk operations (repricing hundreds of products, merging duplicate contacts, importing orders from a spreadsheet) and for automating routine work across the company.
 
-1. Open the user menu and choose **Connect AI agent**.
-2. Click **Copy prompt**. The platform creates a dedicated access credential for this organisation and copies a ready-made prompt that contains it. When you open the dialog from a Kit card, the prompt also contains the task Kit described.
-3. Paste the prompt into your AI client. On first use the client asks whether it may use the key; confirm it.
+1. Open **System → API & AI agents**, tab **AI agents (MCP)**, and click **Connect AI agent**. The same dialog opens from the user menu under **Connect AI agent**.
+2. Name the agent and choose how long its credential stays valid: 30, 60 or 90 days.
+3. Click **Copy prompt**. The platform creates a dedicated access credential for this organisation and copies a ready-made prompt that contains it. When you open the dialog from a Kit card, the prompt also contains the task Kit described.
+4. Paste the prompt into your AI client. On first use the client asks whether it may use the key; confirm it.
+
+If your client supports MCP, connect it over MCP instead of pasting the prompt: after step 3, **Show MCP configuration** in the dialog gives a ready-to-paste configuration. See [Connect an AI agent over MCP](/mcp).
 
 The credential:
 
 - works only inside the organisation where you created it,
 - carries your own permissions, so the agent can do exactly what you can do,
-- is valid for 30 days; after that, generate a new prompt,
-- is replaced when you copy a new prompt, so only one agent is active at a time,
-- stops working when you sign out of the browser, when you click **Disconnect active agent**, or when your membership is blocked.
+- is shown only once; the platform keeps only its fingerprint,
+- is independent of other agents: you can connect several, and each can be disconnected on its own,
+- keeps working when you sign out of the browser; it stops when it expires, when you disconnect it, when you change your password or two-factor settings, or when your membership is blocked.
 
-Every action the agent performs is recorded in the activity history under your name.
+Every action the agent performs is recorded in the activity history under your name together with the agent's name.
 
 ## AI in tickets
 
@@ -109,7 +112,7 @@ AI tokens are also one of the metrics on the [Usage and plan limits](/usage) pag
 ## Switching AI off
 
 - **Kit** runs only when a member asks it something. Close the chat window and it does nothing.
-- **A connected agent**: click **Disconnect active agent** under **Connect AI agent**, or sign out. Blocking a member disconnects their agent too.
+- **A connected agent**: click **Disconnect** next to it in **System → API & AI agents → AI agents (MCP)**, or **Disconnect all my agents** in the connection dialog. Blocking a member disconnects their agents too.
 - **AI confirmation e-mails to ticket reporters**: turn off **Automatic AI ticket processing** in **Settings → Notifications**.
 - **AI assignment of tickets**: leave the members' AI descriptions empty.
 - **A single ticket**: flag it as human-only, and the ticket agent skips it.
@@ -118,6 +121,7 @@ AI tokens are also one of the metrics on the [Usage and plan limits](/usage) pag
 ## Related
 
 - [Members, roles and permissions](/team)
+- [Connect an AI agent over MCP](/mcp)
 - [Usage and plan limits](/usage)
 - [Settings](/settings-overview)
 - [Security](/security-overview)
