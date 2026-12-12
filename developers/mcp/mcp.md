@@ -45,7 +45,7 @@ claude mcp add --transport http bizkithub https://api.bizkithub.com/mcp
 A few things to know:
 
 - **One connection, one organisation.** To work in another organisation, add the server once more under a different name and pick that organisation when you approve.
-- **Approve only what you started.** The page warns you when the application is not one we know (such as Claude or ChatGPT) or when it runs on your own computer. If you did not start the connection yourself just now, click **Deny**.
+- **Approve only what you started.** Applications that identify themselves by their web domain, such as ChatGPT, show which domain confirms their identity. The page warns you when the application is not one we know (such as Claude or ChatGPT) or when it runs on your own computer. If you did not start the connection yourself just now, click **Deny**.
 - **Renewal is automatic.** The client receives a short-lived access token and renews it on its own for the whole validity you chose. When the validity ends, the client asks you to sign in again.
 
 ## Connect with a credential
@@ -197,7 +197,8 @@ For developers who build their own client:
 - **Endpoint:** `POST https://api.bizkithub.com/mcp`, JSON-RPC 2.0 messages, `Content-Type: application/json`. Responses are plain JSON; the server does not open event streams, so `GET` returns HTTP 405.
 - **Stateless:** the server issues no session ID. Every request carries the `Authorization` header and is authorised on its own.
 - **Authorization:** OAuth 2.1 authorization code flow with PKCE (`S256` only). A 401 response points in `WWW-Authenticate` to the protected resource metadata at `/.well-known/oauth-protected-resource/mcp` (RFC 9728); the authorization server metadata is at `/.well-known/oauth-authorization-server` (RFC 8414), issuer `https://api.bizkithub.com`.
-- **Client registration:** dynamic, at `/oauth/register` (RFC 7591). Redirect URIs must be `https`, or `http` on `localhost` / `127.0.0.1`, where any port matches. Public clients use `token_endpoint_auth_method: none`.
+- **Client identification:** a Client ID Metadata Document (the `client_id` is an `https` URL serving the client's metadata; `client_id_metadata_document_supported: true`), or dynamic registration at `/oauth/register` (RFC 7591). The server fetches a metadata document without following redirects, from public addresses only, up to 5 KB, and caches it according to `Cache-Control` (5 minutes to 24 hours). Redirect URIs must be `https`, or `http` on `localhost` / `127.0.0.1`, where any port matches.
+- **Client authentication:** `none` for public clients (PKCE is their proof), `client_secret_basic` or `client_secret_post` for confidential registered clients, and `private_key_jwt` (RFC 7523; RS256, PS256 or ES256, keys from the document's `jwks` or `jwks_uri`) for metadata-document clients.
 - **Tokens:** issued for the resource `https://api.bizkithub.com/mcp` (RFC 8707) with the scope `mcp`. Access tokens last one hour. Refresh tokens rotate on every use; presenting a rotated-out refresh token later disconnects the agent. Revocation is at `/oauth/revoke` (RFC 7009). Every authorization response carries `iss` (RFC 9207).
 - **Protocol versions:** 2025-11-25, 2025-06-18 and 2025-03-26, negotiated through `initialize`. A request in a newer protocol revision receives the error "Unsupported protocol version" (code -32022) with the list of supported versions, which tells the client to fall back to `initialize`.
 - **Capabilities:** `tools` and `resources`. Tool failures are returned as tool results with `isError: true`, so the model can read and react to them.
