@@ -9,24 +9,48 @@ published_at: "2026-12-12T00:00:00.000Z"
 Connect an AI agent over MCP
 ============================
 
-BizKitHub runs an MCP server at `https://api.bizkithub.com/mcp`. MCP (Model Context Protocol) is the open standard that AI clients such as Claude Code, Cursor and VS Code use to connect to outside systems. Once connected, the agent in your client can search and read your organisation's data, find any operation of the BizKitHub API and call it, and load the shared organisation context. You no longer paste a long prompt or teach the agent how the API works: the server describes its tools itself.
+BizKitHub runs an MCP server at `https://api.bizkithub.com/mcp`. MCP (Model Context Protocol) is the open standard that AI clients such as Claude, ChatGPT, Claude Code, Cursor and VS Code use to connect to outside systems. Once connected, the agent in your client can search and read your organisation's data, find any operation of the BizKitHub API and call it, and load the shared organisation context. You no longer paste a long prompt or teach the agent how the API works: the server describes its tools itself.
 
 The agent always works as **you**: it sees only what you can see in the admin, it can change only what you can change, and every change it makes is recorded in the activity history under your name together with the agent's name.
 
 ## Before you start
 
-You need a member account in the organisation and an MCP client that supports the **Streamable HTTP** transport with a custom request header. Claude Code, Cursor and VS Code do; most current desktop and command-line clients do as well.
+You need a member account in the organisation and an MCP client that supports remote servers over **Streamable HTTP**. There are two ways to connect:
 
-The connection uses an **AI agent credential**, the same one that the copy-paste prompt contains. Each credential:
+- **Sign in (OAuth).** The client opens a BizKitHub page, you pick the organisation and approve. Nothing to copy. Use it in Claude (web, desktop and mobile apps), ChatGPT, Claude Code and any other client that signs in to remote MCP servers.
+- **Credential in a header.** You create an AI agent credential in the admin and paste it into the client configuration. Use it for clients without OAuth sign-in, scripts and automations.
 
-- works only in the organisation where you created it,
+Either way the connection is an **AI agent** in your account. Each agent:
+
+- works only in the organisation you chose,
 - carries your own permissions, nothing more,
 - is valid for 30, 60 or 90 days, as you choose,
-- is shown to you only once. The platform keeps only a fingerprint of it, so nobody (including support) can read it back.
+- has a secret that the platform stores only as a fingerprint, so nobody (including support) can read it back.
 
-You can connect several agents at once, for example one in your editor and one in a terminal. Each has its own credential and can be disconnected on its own.
+You can connect several agents at once, for example Claude on the web and Claude Code in a terminal. Each can be disconnected on its own.
 
-## Step 1: Create the credential
+## Connect by signing in (OAuth)
+
+1. In your client, add a remote MCP server (Claude and ChatGPT call it a **custom connector**) with the URL `https://api.bizkithub.com/mcp`. Leave any client ID and client secret fields empty: the client registers itself.
+2. The client opens BizKitHub in your browser. Sign in if you are not signed in yet.
+3. On the **Connect an AI application** page, check the application name and the address you will return to. Pick the **Organisation**, adjust the **Agent name** and **Connection validity**, and click **Allow access**.
+4. The browser returns to the client and the BizKitHub tools are ready.
+
+In **Claude Code**, add the server and then sign in from the `/mcp` menu:
+
+```bash
+claude mcp add --transport http bizkithub https://api.bizkithub.com/mcp
+```
+
+A few things to know:
+
+- **One connection, one organisation.** To work in another organisation, add the server once more under a different name and pick that organisation when you approve.
+- **Approve only what you started.** The page warns you when the application is not one we know (such as Claude or ChatGPT) or when it runs on your own computer. If you did not start the connection yourself just now, click **Deny**.
+- **Renewal is automatic.** The client receives a short-lived access token and renews it on its own for the whole validity you chose. When the validity ends, the client asks you to sign in again.
+
+## Connect with a credential
+
+### Step 1: Create the credential
 
 1. Open **System → API & AI agents**, tab **AI agents (MCP)**, and click **Connect AI agent**. The same dialog opens from the user menu under **Connect AI agent**.
 2. Fill in **Agent name** (for example "Claude Code" or "Reporting") so you recognise the agent in the list and in the activity history.
@@ -38,11 +62,11 @@ The configuration is shown only while the dialog stays open. If you close it bef
 
 The configuration contains the credential. Treat it like a password: do not share it, do not paste it into chats and do not commit it to a repository.
 
-## Step 2: Add the server to your client
+### Step 2: Add the server to your client
 
 The server name in the examples, `bizkithub-acme`, is derived from your organisation's slug, so agents for several organisations can live side by side in one client. Replace `AGENT…` with your credential; the dialog does this for you.
 
-### Claude Code
+#### Claude Code
 
 Run in a terminal:
 
@@ -50,7 +74,7 @@ Run in a terminal:
 claude mcp add --transport http bizkithub-acme https://api.bizkithub.com/mcp --header "Authorization: Bearer AGENT…"
 ```
 
-### Cursor
+#### Cursor
 
 Add the server to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
 
@@ -65,7 +89,7 @@ Add the server to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one
 }
 ```
 
-### VS Code
+#### VS Code
 
 Add the server to `.vscode/mcp.json` in your workspace:
 
@@ -81,15 +105,13 @@ Add the server to `.vscode/mcp.json` in your workspace:
 }
 ```
 
-### Other clients
+#### Other clients
 
 | Setting | Value |
 |---|---|
 | URL | `https://api.bizkithub.com/mcp` |
 | Transport | Streamable HTTP |
 | Header | `Authorization: Bearer AGENT…` |
-
-Clients that can connect to remote servers only through an OAuth sign-in, with no way to set a header, cannot connect yet.
 
 ## What the agent gets
 
@@ -149,7 +171,8 @@ The resource `bizkithub://organisation/context` holds the shared notes for AI ag
 
 ## Expiry and disconnecting
 
-- When the credential expires, every call fails with HTTP 401. Connect the agent again and replace the header in your client.
+- When a credential expires, every call fails with HTTP 401. Connect the agent again and replace the header in your client. A client connected by signing in asks you to sign in again instead.
+- Connections made by signing in appear in the same list, with the name of the application that connected.
 - To disconnect one agent, open the **AI agents (MCP)** tab and click **Disconnect** next to it. **Disconnect all my agents** in the dialog disconnects all your agents in this organisation.
 - Signing out of the admin does **not** disconnect agents. Changing your password or two-factor settings, or blocking your membership, disconnects all of them.
 
@@ -157,8 +180,10 @@ The resource `bizkithub://organisation/context` holds the shared notes for AI ag
 
 | What you see | Meaning | What to do |
 |---|---|---|
-| HTTP 401, "Missing AI agent credential" | The client sends no `Authorization` header, or not in the `Bearer AGENT…` form | Check the header in your client configuration |
-| HTTP 401, "invalid, expired or disconnected" | The credential expired or was disconnected | Connect the agent again and update the header |
+| HTTP 401, "Missing access token" | The client sends no `Authorization` header, or not in the `Bearer AGENT…` form | Sign in from the client, or check the header in your client configuration |
+| HTTP 401, "invalid, expired or disconnected" | The token or credential expired or was disconnected | Sign in again from the client, or connect the agent again and update the header |
+| The sign-in page says the request expired | The page was open longer than 15 minutes, or the request was already used | Start connecting again in the client |
+| The sign-in page says the return address is invalid | The client sent a return address it did not register | Remove the server from the client and add it again |
 | HTTP 400, "Send only the Authorization header" | The client also sends the admin sign-in cookie | Remove the cookie from the client configuration |
 | HTTP 403, "Origin not allowed" | A browser-based client runs on a web address the server does not accept | Use a desktop or command-line client |
 | A tool answers "HTTP 403" | You do not have permission for that action | Ask an administrator for the permission, or do it differently |
@@ -171,6 +196,9 @@ For developers who build their own client:
 
 - **Endpoint:** `POST https://api.bizkithub.com/mcp`, JSON-RPC 2.0 messages, `Content-Type: application/json`. Responses are plain JSON; the server does not open event streams, so `GET` returns HTTP 405.
 - **Stateless:** the server issues no session ID. Every request carries the `Authorization` header and is authorised on its own.
+- **Authorization:** OAuth 2.1 authorization code flow with PKCE (`S256` only). A 401 response points in `WWW-Authenticate` to the protected resource metadata at `/.well-known/oauth-protected-resource/mcp` (RFC 9728); the authorization server metadata is at `/.well-known/oauth-authorization-server` (RFC 8414), issuer `https://api.bizkithub.com`.
+- **Client registration:** dynamic, at `/oauth/register` (RFC 7591). Redirect URIs must be `https`, or `http` on `localhost` / `127.0.0.1`, where any port matches. Public clients use `token_endpoint_auth_method: none`.
+- **Tokens:** issued for the resource `https://api.bizkithub.com/mcp` (RFC 8707) with the scope `mcp`. Access tokens last one hour. Refresh tokens rotate on every use; presenting a rotated-out refresh token later disconnects the agent. Revocation is at `/oauth/revoke` (RFC 7009). Every authorization response carries `iss` (RFC 9207).
 - **Protocol versions:** 2025-11-25, 2025-06-18 and 2025-03-26, negotiated through `initialize`. A request in a newer protocol revision receives the error "Unsupported protocol version" (code -32022) with the list of supported versions, which tells the client to fall back to `initialize`.
 - **Capabilities:** `tools` and `resources`. Tool failures are returned as tool results with `isError: true`, so the model can read and react to them.
 - **Browser clients:** cross-origin requests are accepted only from known AI client origins. Desktop and command-line clients send no `Origin` header and are not affected.

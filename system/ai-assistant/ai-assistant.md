@@ -67,7 +67,7 @@ For larger tasks you can connect an AI client that runs on your own computer, su
 3. Click **Copy prompt**. The platform creates a dedicated access credential for this organisation and copies a ready-made prompt that contains it. When you open the dialog from a Kit card, the prompt also contains the task Kit described.
 4. Paste the prompt into your AI client. On first use the client asks whether it may use the key; confirm it.
 
-If your client supports MCP, connect it over MCP instead of pasting the prompt: after step 3, **Show MCP configuration** in the dialog gives a ready-to-paste configuration. See [Connect an AI agent over MCP](/mcp).
+If your client supports MCP, connect it over MCP instead of pasting the prompt. Claude, ChatGPT and Claude Code need only the server address `https://api.bizkithub.com/mcp`: you sign in and approve the connection in the browser, with nothing to copy. For other clients, **Show MCP configuration** in the dialog gives a ready-to-paste configuration after step 3. See [Connect an AI agent over MCP](/mcp).
 
 The credential:
 
