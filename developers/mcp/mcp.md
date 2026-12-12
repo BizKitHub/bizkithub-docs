@@ -1,6 +1,6 @@
 ---
 code: "mcp"
-category: "developers/mcp"
+category: "developers"
 tags: ["type-guide", "ai", "api"]
 published_at: "2026-12-12T00:00:00.000Z"
 ---
