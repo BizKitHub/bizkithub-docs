@@ -77,7 +77,7 @@ The credential:
 - is independent of other agents: you can connect several, and each can be disconnected on its own,
 - keeps working when you sign out of the browser; it stops when it expires, when you disconnect it, when you change your password or two-factor settings, or when your membership is blocked.
 
-Every action the agent performs is recorded in the activity history under your name together with the agent's name.
+Every action the agent performs is recorded in the activity history under your name together with the agent's name. To see everything one agent did, pick it in the **Who** filter of **System → Activity**, or click its activity count in the agent list.
 
 ## AI in tickets
 
