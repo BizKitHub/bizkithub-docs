@@ -15,7 +15,7 @@ This article covers setting up an endpoint, the request format, verifying the si
 
 ## Setting up an endpoint
 
-Webhooks are managed in the administration under **Settings → Webhooks**.
+Webhooks are managed in the administration under **System → API & AI agents → Webhooks**.
 
 1. Click **New webhook**.
 2. Enter the **URL (HTTPS)** of your receiver and, optionally, a description such as the name of the receiving system.

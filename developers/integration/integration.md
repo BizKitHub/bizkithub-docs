@@ -59,7 +59,7 @@ Common starting points:
 
 Instead of polling, let BizKitHub call you:
 
-- **[Webhooks](/webhooks)** send signed events about shipments to an HTTPS endpoint you register under **Settings → Webhooks**.
+- **[Webhooks](/webhooks)** send signed events about shipments to an HTTPS endpoint you register under **System → API & AI agents → Webhooks**.
 - **`notificationUrl`** on an order is called whenever that order's state changes, including payment.
 
 ### Typical integration types

@@ -11,7 +11,7 @@ Organization
 
 The `/organisation` page contains the complete organization settings divided into several tabs. It focuses on the operational and business profile of the organization — identity, branding, billing details, customer communication, and marketing channels. The overlap with the `/settings` module is intentional; both modules share the same data sections, just in a different arrangement.
 
-> ℹ️ `/organisation` emphasizes **business and branding**, while `/settings` also includes advanced system settings (API keys, environment variables, terminal, IP blacklist). In practice, customers typically manage their daily profile via `/organisation`, and technical integrations via `/settings`.
+> ℹ️ `/organisation` emphasizes **business and branding**, while `/settings` also includes advanced system settings (environment variables, terminal, IP blacklist). API keys, webhooks and connected AI agents have their own module, **System → API & AI agents** (`/api-key`). In practice, customers typically manage their daily profile via `/organisation`, technical settings via `/settings`, and integrations via `/api-key`.
 
 ## Tabs and their content
 
