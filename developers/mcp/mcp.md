@@ -33,7 +33,7 @@ You can connect several agents at once, for example Claude on the web and Claude
 
 1. In your client, add a remote MCP server (Claude and ChatGPT call it a **custom connector**) with the URL `https://api.bizkithub.com/mcp`. The admin shows the address with a copy button in **System → API & AI agents**, tab **AI agents (MCP)**, under **Connect AI agent**. Leave any client ID and client secret fields empty: the client registers itself.
 2. The client opens BizKitHub in your browser. Sign in if you are not signed in yet.
-3. On the **Connect an AI application** page, check the application name and the address you will return to. Pick the **Organisation**, adjust the **Agent name** and **Connection validity**, and click **Allow access**.
+3. On the **Connect an AI application** page, check the application name and the address you will return to. Pick the **Organisation**, adjust the **Agent name**, **Connection validity** and **Access**, and click **Allow access**.
 4. The browser returns to the client and the BizKitHub tools are ready.
 
 In **Claude Code**, add the server and then sign in from the `/mcp` menu:
@@ -54,7 +54,7 @@ A few things to know:
 
 1. Open **System → API & AI agents**, tab **AI agents (MCP)**, and click **Connect AI agent**. The same dialog opens from the user menu under **Connect AI agent**.
 2. Fill in **Agent name** (for example "Claude Code" or "Reporting") so you recognise the agent in the list and in the activity history.
-3. Pick the **Credential validity**.
+3. Pick the **Credential validity** and the **Access**: **Read and change** or **Read only**.
 4. Click **Copy prompt**. The platform creates the credential and copies the prompt to your clipboard; you do not need the prompt for MCP.
 5. In the **Connect over MCP** section, click **Show MCP configuration**. The dialog shows ready-to-paste configurations with the new credential already filled in, each with a **Copy** button.
 
@@ -159,6 +159,7 @@ The resource `bizkithub://organisation/context` holds the shared notes for AI ag
 ## Permissions and safety
 
 - **Your permissions, nothing more.** Every call is checked against your permissions exactly as if you clicked in the admin. A call outside them fails with HTTP 403, and the agent tells you which call was refused.
+- **Read only, if you prefer.** An agent connected with **Read only** access can read everything your permissions allow but cannot change anything: it does not get the `apiWrite` tool, and the platform refuses every change it attempts with HTTP 403, over MCP and over the API alike. The agent list marks such agents **Read only**. To let the agent make changes later, connect it again with **Read and change**.
 - **Some actions always need you in person.** Managing API keys, changing two-factor settings, reading payment gateway secrets and connecting further agents refuse AI agent credentials. Do these in the admin yourself.
 - **Every change is traceable.** The activity history shows each change under your name with the agent's name, marked **MCP** when the agent made it through the MCP server.
 - **Confirm big changes.** The operating rules tell the agent to read the current state first, describe the change, and ask for your explicit approval before it deletes, cancels, changes many records at once or moves money. Your client's approval prompt for `apiWrite` is a second safety net; keep it on for anything that matters.
