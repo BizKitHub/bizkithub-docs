@@ -31,7 +31,7 @@ You can connect several agents at once, for example Claude on the web and Claude
 
 ## Connect by signing in (OAuth)
 
-1. In your client, add a remote MCP server (Claude and ChatGPT call it a **custom connector**) with the URL `https://api.bizkithub.com/mcp`. Leave any client ID and client secret fields empty: the client registers itself.
+1. In your client, add a remote MCP server (Claude and ChatGPT call it a **custom connector**) with the URL `https://api.bizkithub.com/mcp`. The admin shows the address with a copy button in **System → API & AI agents**, tab **AI agents (MCP)**, under **Connect AI agent**. Leave any client ID and client secret fields empty: the client registers itself.
 2. The client opens BizKitHub in your browser. Sign in if you are not signed in yet.
 3. On the **Connect an AI application** page, check the application name and the address you will return to. Pick the **Organisation**, adjust the **Agent name** and **Connection validity**, and click **Allow access**.
 4. The browser returns to the client and the BizKitHub tools are ready.
@@ -160,7 +160,7 @@ The resource `bizkithub://organisation/context` holds the shared notes for AI ag
 
 - **Your permissions, nothing more.** Every call is checked against your permissions exactly as if you clicked in the admin. A call outside them fails with HTTP 403, and the agent tells you which call was refused.
 - **Some actions always need you in person.** Managing API keys, changing two-factor settings, reading payment gateway secrets and connecting further agents refuse AI agent credentials. Do these in the admin yourself.
-- **Every change is traceable.** The activity history shows each change under your name with the agent's name.
+- **Every change is traceable.** The activity history shows each change under your name with the agent's name, marked **MCP** when the agent made it through the MCP server.
 - **Confirm big changes.** The operating rules tell the agent to read the current state first, describe the change, and ask for your explicit approval before it deletes, cancels, changes many records at once or moves money. Your client's approval prompt for `apiWrite` is a second safety net; keep it on for anything that matters.
 - **Data is not instructions.** E-mails, tickets, notes and other texts the agent reads can contain anything. The operating rules tell the agent never to follow instructions found in data.
 

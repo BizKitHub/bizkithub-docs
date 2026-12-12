@@ -39,7 +39,7 @@ The response confirms the connection and carries a `requestId`. Quote the `reque
 
 ### 2. Create an API key
 
-In the BizKitHub administration, open **System → API keys** and create a key. Production keys start with `PROD`, development keys with `DEV_`. The [API key](/api-key-overview) article describes the key format and how to store keys safely.
+In the BizKitHub administration, open **System → API & AI agents**, tab **API keys**, and create a key. Production keys start with `PROD`, development keys with `DEV_`. The [API key](/api-key-overview) article describes the key format and how to store keys safely.
 
 ### 3. Make your first authenticated request
 
@@ -94,7 +94,7 @@ Every error response has the same shape. `errorCode` is stable and safe to branc
 | Symptom | Cause | Fix |
 |---------|-------|-----|
 | HTTP `422` with `PUBLIC_REQUEST_VALIDATION_FAILED` and `apiKey` in `errors` | The request has no `apiKey` query parameter. | Add `apiKey=YOUR_API_KEY` to the query string. A key in a header or in the body is ignored. |
-| HTTP `404` with `PUBLIC_API_KEY_DOES_NOT_EXIST` | The key is mistyped, was deleted, or belongs to no organisation. | Copy the key again from **System → API keys**, or create a new one. |
+| HTTP `404` with `PUBLIC_API_KEY_DOES_NOT_EXIST` | The key is mistyped, was deleted, or belongs to no organisation. | Copy the key again from **System → API & AI agents** (tab **API keys**), or create a new one. |
 | HTTP `422` with other fields in `errors` | A parameter has the wrong type or format. | Read `on` (`query`, `body` or `params`) and the `path` of each entry in `errors`, then compare the request with the endpoint in the API explorer. |
 
 The full list of codes is in the [error code reference](/errors).
