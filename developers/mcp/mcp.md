@@ -172,6 +172,8 @@ The resource `bizkithub://organisation/context` holds the shared notes for AI ag
 
 ## Expiry and disconnecting
 
+- **Extend before it expires.** In the **AI agents (MCP)** tab, click **Extend** next to one of your agents and pick 30, 60 or 90 days from today. The agent keeps its credential and its access, so nothing changes in your client. You can extend only your own agents.
+- **Reminder e-mail.** Seven days before an agent you used in the last 30 days expires, you get an e-mail with a link that opens your agents in the right organisation. Agents nobody uses expire without a reminder.
 - When a credential expires, every call fails with HTTP 401. Connect the agent again and replace the header in your client. A client connected by signing in asks you to sign in again instead.
 - Connections made by signing in appear in the same list, with the name of the application that connected.
 - To disconnect one agent, open the **AI agents (MCP)** tab and click **Disconnect** next to it. **Disconnect all my agents** in the dialog disconnects all your agents in this organisation.

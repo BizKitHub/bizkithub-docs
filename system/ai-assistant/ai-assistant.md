@@ -75,7 +75,8 @@ The credential:
 - carries your own permissions, so the agent can do exactly what you can do; with **Read only** access it can only read and every change is refused,
 - is shown only once; the platform keeps only its fingerprint,
 - is independent of other agents: you can connect several, and each can be disconnected on its own,
-- keeps working when you sign out of the browser; it stops when it expires, when you disconnect it, when you change your password or two-factor settings, or when your membership is blocked.
+- keeps working when you sign out of the browser; it stops when it expires, when you disconnect it, when you change your password or two-factor settings, or when your membership is blocked,
+- can be extended in the agent list before it expires (**Extend**, 30, 60 or 90 days from today) without changing anything in your AI client; a week before an agent you use expires, you get a reminder e-mail.
 
 Every action the agent performs is recorded in the activity history under your name together with the agent's name. To see everything one agent did, pick it in the **Who** filter of **System → Activity**, or click its activity count in the agent list.
 
