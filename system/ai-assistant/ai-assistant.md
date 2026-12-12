@@ -80,6 +80,8 @@ The credential:
 
 Every action the agent performs is recorded in the activity history under your name together with the agent's name. To see everything one agent did, pick it in the **Who** filter of **System → Activity**, or click its activity count in the agent list.
 
+An administrator (root) can set **AI agent rules** for the whole organisation at the bottom of the **AI agents (MCP)** tab: turn AI agents off, allow read-only agents only, or shorten the longest validity. The rules apply to agents that are already connected too, and the connect dialog offers only what they allow. See [Connect an AI agent over MCP](/mcp).
+
 ## AI in tickets
 
 AI supports the issues module in several ways:
@@ -114,6 +116,7 @@ AI tokens are also one of the metrics on the [Usage and plan limits](/usage) pag
 
 - **Kit** runs only when a member asks it something. Close the chat window and it does nothing.
 - **A connected agent**: click **Disconnect** next to it in **System → API & AI agents → AI agents (MCP)**, or **Disconnect all my agents** in the connection dialog. Blocking a member disconnects their agents too.
+- **All connected agents of the organisation**: an administrator (root) turns off **Allow AI agents** in the **AI agent rules** of the same tab. Agents stop working within two minutes but stay connected, so allowing them again restores them.
 - **AI confirmation e-mails to ticket reporters**: turn off **Automatic AI ticket processing** in **Settings → Notifications**.
 - **AI assignment of tickets**: leave the members' AI descriptions empty.
 - **A single ticket**: flag it as human-only, and the ticket agent skips it.

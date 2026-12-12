@@ -160,6 +160,11 @@ The resource `bizkithub://organisation/context` holds the shared notes for AI ag
 
 - **Your permissions, nothing more.** Every call is checked against your permissions exactly as if you clicked in the admin. A call outside them fails with HTTP 403, and the agent tells you which call was refused.
 - **Read only, if you prefer.** An agent connected with **Read only** access can read everything your permissions allow but cannot change anything: it does not get the `apiWrite` tool, and the platform refuses every change it attempts with HTTP 403, over MCP and over the API alike. The agent list marks such agents **Read only**. To let the agent make changes later, connect it again with **Read and change**.
+- **Organisation rules.** An administrator (root) sets **AI agent rules** at the bottom of the **AI agents (MCP)** tab, and they bind every member's agents, including ones already connected:
+  - **Allow AI agents** off stops every agent of the organisation: calls fail with HTTP 403 until agents are allowed again, and no new agent can be connected. Turning them off disconnects nothing.
+  - **Highest access: Read only** makes every agent read-only, including agents connected with **Read and change**. They lose `apiWrite` and every change is refused until the administrator allows changes again.
+  - **Longest validity** limits the validity you can pick when connecting or extending. Lowering it also shortens agents that would stay valid for longer, to that many days from today.
+  The connect dialog and the sign-in page offer only what the rules allow. A change takes effect within two minutes and is recorded in the activity history.
 - **Some actions always need you in person.** Managing API keys, changing two-factor settings, reading payment gateway secrets and connecting further agents refuse AI agent credentials. Do these in the admin yourself.
 - **Every change is traceable.** The activity history shows each change under your name with the agent's name, marked **MCP** when the agent made it through the MCP server. In the **Who** filter of **System → Activity** you can pick one agent, or **All AI agents**, to see only their changes. Each agent in the **AI agents (MCP)** tab shows how many entries it wrote in the last 30 days; click the number to open its history.
 - **Confirm big changes.** The operating rules tell the agent to read the current state first, describe the change, and ask for your explicit approval before it deletes, cancels, changes many records at once or moves money. Your client's approval prompt for `apiWrite` is a second safety net; keep it on for anything that matters.
@@ -190,6 +195,7 @@ The resource `bizkithub://organisation/context` holds the shared notes for AI ag
 | HTTP 400, "Send only the Authorization header" | The client also sends the admin sign-in cookie | Remove the cookie from the client configuration |
 | HTTP 403, "Origin not allowed" | A browser-based client runs on a web address the server does not accept | Use a desktop or command-line client |
 | A tool answers "HTTP 403" | You do not have permission for that action | Ask an administrator for the permission, or do it differently |
+| HTTP 403, "AI agents are turned off in this organisation" | An administrator turned agents off in the AI agent rules | Ask an administrator (root) to allow AI agents again |
 | A tool answers "Rate limit" | More than 120 tool calls in a minute | Wait the stated time; ask the agent to work in fewer, larger steps |
 | The client reports a protocol or connection error | The client does not support Streamable HTTP or a supported protocol version | Update the client |
 
