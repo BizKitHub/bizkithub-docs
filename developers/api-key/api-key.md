@@ -41,11 +41,17 @@ Each request is validated in the following order:
 1. Presence — the key must be provided in the query string.
 2. Format — must match the prefix + 28-character pattern.
 3. Registry — the key must exist and be active in the organisation database.
-4. Expiration — expired or revoked keys are rejected.
+4. Expiration: a key past its expiration date is rejected. A key with unlimited validity skips this check. Revoked keys are always rejected.
 5. Rate limit — the caller must be within its per-minute quota.
 6. Permission — the resolved organisation must be allowed to call the endpoint.
 
 Only after all six checks pass does the endpoint handler execute.
+
+## Validity
+
+When you create a key, you choose how long it stays valid: either until a date you pick, or with no expiration. A key with no expiration works until you deactivate or delete it. You can change the validity of an existing key at any time in its detail, in both directions. Every change is recorded in the security audit, and the organisation administrators get an e-mail about it.
+
+Keys with an expiration date trigger a reminder e-mail 30 days and again 3 days before they expire. The key list and the key detail also show when each key was last used (accurate to about 5 minutes), so you can spot keys nobody uses any more and delete them.
 
 ## Handling keys safely
 
