@@ -63,7 +63,7 @@ Each member can send a limited number of AI requests within a short window and w
 For larger tasks you can connect an AI client that runs on your own computer, such as an AI coding assistant. Unlike Kit, such an agent works across the whole BizKitHub API, can change data and uses your own AI subscription. That makes it the right tool for bulk operations (repricing hundreds of products, merging duplicate contacts, importing orders from a spreadsheet) and for automating routine work across the company.
 
 1. Open **System → API & AI agents**, tab **AI agents (MCP)**, and click **Connect AI agent**. The same dialog opens from the user menu under **Connect AI agent**.
-2. Name the agent, choose how long its credential stays valid (30, 60 or 90 days) and its access: **Read and change**, or **Read only** for an agent that should only look things up.
+2. Name the agent, choose how long its credential stays valid (30 days, 90 days or unlimited, which works until you disconnect it) and its access: **Read and change**, or **Read only** for an agent that should only look things up.
 3. Click **Copy prompt**. The platform creates a dedicated access credential for this organisation and copies a ready-made prompt that contains it. When you open the dialog from a Kit card, the prompt also contains the task Kit described.
 4. Paste the prompt into your AI client. On first use the client asks whether it may use the key; confirm it.
 
@@ -76,7 +76,7 @@ The credential:
 - is shown only once; the platform keeps only its fingerprint,
 - is independent of other agents: you can connect several, and each can be disconnected on its own,
 - keeps working when you sign out of the browser; it stops when it expires, when you disconnect it, when you change your password or two-factor settings, or when your membership is blocked,
-- can be extended in the agent list before it expires (**Extend**, 30, 60 or 90 days from today) without changing anything in your AI client; a week before an agent you use expires, you get a reminder e-mail.
+- can be extended in the agent list before it expires (**Extend indefinitely**: the agent then works until you disconnect it) without changing anything in your AI client; a week before an agent you use expires, you get a reminder e-mail.
 
 Every action the agent performs is recorded in the activity history under your name together with the agent's name. To see everything one agent did, pick it in the **Who** filter of **System → Activity**, or click its activity count in the agent list.
 

@@ -24,7 +24,7 @@ Either way the connection is an **AI agent** in your account. Each agent:
 
 - works only in the organisation you chose,
 - carries your own permissions, nothing more,
-- is valid for 30, 60 or 90 days, as you choose,
+- is valid for 30 days, 90 days or without a time limit (until you disconnect it), as you choose,
 - has a secret that the platform stores only as a fingerprint, so nobody (including support) can read it back.
 
 You can connect several agents at once, for example Claude on the web and Claude Code in a terminal. Each can be disconnected on its own.
@@ -163,7 +163,7 @@ The resource `bizkithub://organisation/context` holds the shared notes for AI ag
 - **Organisation rules.** An administrator (root) sets **AI agent rules** at the bottom of the **AI agents (MCP)** tab, and they bind every member's agents, including ones already connected:
   - **Allow AI agents** off stops every agent of the organisation: calls fail with HTTP 403 until agents are allowed again, and no new agent can be connected. Turning them off disconnects nothing.
   - **Highest access: Read only** makes every agent read-only, including agents connected with **Read and change**. They lose `apiWrite` and every change is refused until the administrator allows changes again.
-  - **Longest validity** limits the validity you can pick when connecting or extending. Lowering it also shortens agents that would stay valid for longer, to that many days from today.
+  - **Longest validity** limits the validity you can pick when connecting or extending: 30 days, 90 days or unlimited. Lowering it also shortens agents that would stay valid for longer (unlimited ones included), to that many days from today.
   The connect dialog and the sign-in page offer only what the rules allow. A change takes effect within two minutes and is recorded in the activity history.
 - **Some actions always need you in person.** Managing API keys, changing two-factor settings, reading payment gateway secrets and connecting further agents refuse AI agent credentials. Do these in the admin yourself.
 - **Every change is traceable.** The activity history shows each change under your name with the agent's name, marked **MCP** when the agent made it through the MCP server. In the **Who** filter of **System → Activity** you can pick one agent, or **All AI agents**, to see only their changes. Each agent in the **AI agents (MCP)** tab shows how many entries it wrote in the last 30 days; click the number to open its history.
@@ -177,7 +177,7 @@ The resource `bizkithub://organisation/context` holds the shared notes for AI ag
 
 ## Expiry and disconnecting
 
-- **Extend before it expires.** In the **AI agents (MCP)** tab, click **Extend** next to one of your agents and pick 30, 60 or 90 days from today. The agent keeps its credential and its access, so nothing changes in your client. You can extend only your own agents.
+- **Extend before it expires.** In the **AI agents (MCP)** tab, click **Extend indefinitely** next to one of your agents: it then works until you disconnect it. The agent keeps its credential and its access, so nothing changes in your client. You can extend only your own agents, and only when the organisation allows unlimited validity.
 - **Reminder e-mail.** Seven days before an agent you used in the last 30 days expires, you get an e-mail with a link that opens your agents in the right organisation. Agents nobody uses expire without a reminder.
 - When a credential expires, every call fails with HTTP 401. Connect the agent again and replace the header in your client. A client connected by signing in asks you to sign in again instead.
 - Connections made by signing in appear in the same list, with the name of the application that connected.
