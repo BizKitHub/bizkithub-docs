@@ -56,7 +56,9 @@ The platform picks the rule as follows:
 
 A 1,200 CZK order weighing 4 kg matches only the first rule and pays 89. A 2,500 CZK order weighing 8 kg matches the second and the third rule; the third is cheaper, so delivery is free. A 20 kg parcel matches no rule.
 
-A method is offered in the cart only when it has at least one rule for the destination country. Without any rule, the method does not appear.
+The destination country is the country of the delivery address: `customer.country` of the order, as an ISO code (`CH`) or a name (`Schweiz`). When it is missing or not recognised, the country of your organisation is used. The visitor's IP address never decides it.
+
+A method that has price rules is offered only for the countries it has rules for. A method without any price rules is offered everywhere at its **Base price**.
 
 ### Coverage warnings
 
@@ -72,7 +74,11 @@ When the order value reaches the threshold, every method flagged **Eligible for 
 
 ## How the fee reaches the order
 
-Your storefront lists the available methods through the cart (see [Cart](/cart-overview)) and sends the customer's choice with the order through the [Order create API](/order-create-api):
+Your storefront lists the available methods through the cart (see [Cart](/cart-overview)) and sends the customer's choice with the order through the [Order create API](/order-create-api).
+
+Load the cart with the delivery country the customer chose, `GET /api/v1/cart/detail?cartId=…&countryCode=CH`. Each method with price rules then shows the price for that country, the cart weight and the cart value, which is the fee the order will charge, and a method without a rule for the country is left out of `deliveryList` and `deliveryAndPaymentCombinations`. Without `countryCode`, the cart lists every method at its base price. The cart lists a method only when at least one payment method is paired with it.
+
+The order then carries the customer's choice:
 
 ```json
 {
