@@ -13,17 +13,18 @@ Payment gateways are a bridge between an e-shop and the world of online payments
 
 ## Payment Gateway Overview
 
-The table contains all configured gateways for the organization with summary data, allowing for quick orientation even in larger installations. Each row shows the unique gateway code (typically in the format `gopay-production`), the provider (GoPay, Comgate, or Stripe), an optional description for easier orientation, the environment (production, sandbox, or test), an active flag, the number of payments processed by the gateway, the creation date, and the last used timestamp. Inactive gateways remain visible in the overview but cannot accept new payments. However, they are still accessible for existing transactions for review or additional synchronization purposes, so disabling a gateway does not mean loss of history or audit limitations.
+The table contains all configured gateways for the organization with summary data, allowing for quick orientation even in larger installations. Each row shows the unique gateway code (typically in the format `gopay-production`), the provider (GoPay, Comgate, Stripe, or GP webpay), an optional description for easier orientation, the environment (production, sandbox, or test), an active flag, the number of payments processed by the gateway, the creation date, and the last used timestamp. Inactive gateways remain visible in the overview but cannot accept new payments. However, they are still accessible for existing transactions for review or additional synchronization purposes, so disabling a gateway does not mean loss of history or audit limitations.
 
 ## Supported Providers
 
-The administration currently supports three payment providers, which collectively cover most of the Czech and European markets. They differ primarily in the range of payment methods offered and geographical focus, but the technical integration behaves similarly for all from the administration's perspective.
+The administration currently supports four payment providers, which collectively cover most of the Czech and European markets. They differ primarily in the range of payment methods offered and geographical focus, but the technical integration behaves similarly for all from the administration's perspective.
 
 | Provider | Payment Types | Environment |
 | --- | --- | --- |
 | **GoPay** | Payment cards, bank buttons, Apple Pay, Google Pay | production, sandbox |
 | **Comgate** | Payment cards, online banking, QR payment | production, test |
 | **Stripe** | Payment cards, Apple Pay, Google Pay, SEPA, recurring payments | production, test |
+| **GP webpay** | Payment cards, Apple Pay, Google Pay | production, sandbox, test |
 
 > ℹ️ The specific payment methods offered (cards, bank buttons, mobile wallets) are governed by the provider itself and your contractual package with them. In the administration, you only configure the connection to the gateway; the provider is responsible for the availability of individual methods on their end.
 
@@ -39,7 +40,22 @@ Each gateway instance runs in one of three modes, which distinguish whether real
 
 ## Adding a New Gateway
 
-The **Add** button in the top right corner opens a dialog for adding a new gateway and guides you through the setup step-by-step. First, you select the provider (GoPay, Comgate, or Stripe), then choose a gateway code — a short slug that will help you identify the gateway (e.g., `gopay-production`); if you leave the field blank, the code will be generated automatically. Next, you enter a description that will appear in the list, choose the environment (the default is sandbox to prevent accidental production payments), and fill in the login credentials obtained from the provider — keys and identifiers vary by gateway type. After saving, the gateway will immediately appear in the list, and the system will usually test it automatically (see the Connection Testing section).
+The **Add** button in the top right corner opens a dialog for adding a new gateway and guides you through the setup step-by-step. First, you select the provider (GoPay, Comgate, Stripe, or GP webpay), then choose a gateway code — a short slug that will help you identify the gateway (e.g., `gopay-production`); if you leave the field blank, the code will be generated automatically. Next, you enter a description that will appear in the list, choose the environment (the default is sandbox to prevent accidental production payments), and fill in the login credentials obtained from the provider — keys and identifiers vary by gateway type. After saving, the gateway will immediately appear in the list, and the system will usually test it automatically (see the Connection Testing section).
+
+### GP webpay
+
+GP webpay is offered by several banks in Czechia and Slovakia. Payments are signed with a key pair instead of a password, so it asks for more than the other providers:
+
+1. The **merchant number** (`MERCHANTNUMBER`), assigned by your bank or GP webpay.
+2. Your **private key** and its password. Generate it in the GP webpay portal and paste the whole content of `gpwebpay-pvk.key`. The key is stored encrypted and never shown again; an empty field on a later edit keeps the stored one.
+3. The **GP webpay public key**, used to verify that a result really came from the gateway. It can stay empty in the sandbox and is required in production.
+4. The **bank or provider** that set up the gateway. Without it, BizKitHub cannot look up a payment whose customer paid and closed the browser.
+
+The sandbox and production have separate portals and separate keys, so replace the keys when you switch the environment. GP webpay sends no webhook: the result comes back with the customer, and the administration checks unfinished payments about 15 minutes after they were created.
+
+### Deposits
+
+With GP webpay, a payment can cover only a part of the order. Pass the optional `amount` to `/api/v1/shop/order/create-payment`; it must not exceed what remains to be paid. The order becomes **Paid** once the received payments cover its full price, and an order with a received deposit is not canceled automatically when its payment deadline passes. Without `amount`, the whole remaining price is charged. Other providers reject the parameter with an error.
 
 ## Gateway Detail
 

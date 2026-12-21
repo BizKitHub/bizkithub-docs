@@ -20,7 +20,7 @@ This page lists both, so you can see what works out of the box and what you buil
 <tr><th>Area</th><th>Connector</th><th>What it does</th><th>Read more</th></tr>
 </thead>
 <tbody>
-<tr><td>Payments</td><td>GoPay, Comgate, Stripe</td><td>Online card and bank payments for orders, payment status updates, recurring payments (Stripe).</td><td><a href="/payment-gateway-overview">Payment gateways</a></td></tr>
+<tr><td>Payments</td><td>GoPay, Comgate, Stripe, GP webpay</td><td>Online card and bank payments for orders, payment status updates, recurring payments (Stripe).</td><td><a href="/payment-gateway-overview">Payment gateways</a></td></tr>
 <tr><td>Banking</td><td>Fio banka</td><td>Downloads account transactions with a read-only token and pairs incoming payments with orders and invoices.</td><td><a href="/bank-transaction-overview">Bank transactions</a></td></tr>
 <tr><td>Shipping</td><td>Zásilkovna, GLS</td><td>Creates shipments and labels, tracks parcels and updates the order. Other carriers can be saved but cannot create shipments yet.</td><td><a href="/shipments-and-carriers">Shipments and carriers</a></td></tr>
 <tr><td>Company data</td><td>Czech company registry</td><td>Fills in a company's name, address and VAT details from its company ID.</td><td><a href="/company-registry">Company registry</a></td></tr>
