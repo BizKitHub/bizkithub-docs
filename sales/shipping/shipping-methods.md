@@ -72,6 +72,24 @@ When the order value reaches the threshold, every method flagged **Eligible for 
 
 **Example.** A rule "Czech Republic, All customers, 1,500" makes all eligible methods free from 1,500 CZK. A method without the flag, such as an express courier, keeps its price-list price.
 
+## Payment methods
+
+Open **Shop → Shipping** and go to the **Payment methods** tab. Click **+ New payment method** and choose the delivery methods it is offered with. The cart lists a delivery method only when at least one payment method is paired with it, so a new shop needs both.
+
+| Field | Meaning |
+|---|---|
+| **Name** | Shown to the customer in the cart and in e-mails, for example `Bank transfer`. |
+| **Internal code** | The code your storefront sends as `paymentCode`, unique in the organisation. A code containing the word `cod` or `dobirka` is treated as cash on delivery. |
+| **Description** | Optional text for the customer in the cart. |
+| **Offer with delivery** | The delivery methods the payment is offered with. A payment method without any is not offered in the cart. |
+| **Fee incl. VAT** | Added to the order as a separate line, in the default currency of the organisation. For an order in another currency it is converted by the shop rate. |
+| **Cancel unpaid after** | Minutes after which an unpaid order is cancelled. Leave empty to never cancel it automatically. |
+| **Active** | The cart API returns an inactive method with `active: false` and rejects it when the customer chooses it. Your storefront should hide it. |
+
+A payment method already used by an order cannot be deleted. Deactivate it instead.
+
+A payment method has no condition for the destination country or stock. To offer cash on delivery in one country only, create a separate delivery method whose price list has rules only for that country and pair cash on delivery just with it. Conditions based on stock belong to your storefront.
+
 ## How the fee reaches the order
 
 Your storefront lists the available methods through the cart (see [Cart](/cart-overview)) and sends the customer's choice with the order through the [Order create API](/order-create-api).
@@ -94,7 +112,7 @@ The order then carries the customer's choice:
 - When `deliveryCode` is sent, BizKitHub calculates the fee from the price list and free-shipping rules for the destination country, and any `deliveryPrice` you send is ignored. A fee above zero is added to the order as an ordinary line named after the method, so the total, the invoice and the payment amount include it.
 - If no price rule matches, the **Base price** is used and a warning is written to the order log.
 - `deliveryPointId` is the pickup point chosen by the customer. It becomes the destination of the shipment. For GLS, search pickup points with the API described in [Shipments and carriers](/shipments-and-carriers#pickup-points); for Zásilkovna, use the point id returned by the Zásilkovna widget.
-- `paymentCode` is the code of the payment method. A fee above zero is also added as a line.
+- `paymentCode` is the **Internal code** of the [payment method](#payment-methods). A fee above zero is also added as a line.
 
 > **Warning.** Without `deliveryCode` and `deliveryPointId`, the order has no shipping method. The shipment cannot be prefilled, and the packing table cannot create the label automatically.
 
