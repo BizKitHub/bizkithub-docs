@@ -68,6 +68,6 @@ The client application in the browser can send its own records to the log — ty
 
 ## Context and Lifecycle
 
-Logs are tied to an organization — a user only sees events from the organization they are logged into. Critical errors are archived long-term, while informational events are deleted after a certain period to prevent unnecessary data volume growth. The daily report for the administrator also includes a summary of the most frequent logs over the last 24 hours, so even without actively opening the module, they have an overview of what is happening in the system.
+Logs are tied to an organization — a user only sees events from the organization they are logged into. Critical errors are archived long-term, while informational events are deleted after a certain period to prevent unnecessary data volume growth. The organisation overview e-mail for the administrator also summarises the most frequent logs of the last 7 days, so even without opening the module they know what is happening in the system. The overview arrives on Monday and Thursday at 7:00 in the organisation's time zone, only when something happened since the previous one, and an organisation can switch it off in its notification settings.
 
 > 💡 Regularly checking the log at least once a week is the best prevention against unexpected outages. Many problems first manifest as a series of warnings and only then as an actual error — whoever notices the warnings in time saves themselves from dealing with an incident on the weekend.
