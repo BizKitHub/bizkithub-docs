@@ -41,11 +41,27 @@ All findings are collected in **Accounting → Data checks**. Mark a finding **R
 
 ## Posting rules
 
-**Accounting → Posting rules** defines which accounts each kind of document posts to. Rules are grouped into **Issued documents**, **Received documents** and **Expense documents**. Each rule shows the platform **Default** and the account **In effect for the entity**. Click **Edit** to set your own account, for example `518.100` for **Purchased services**; **Restore default** returns to the platform value.
+**Accounting → Posting rules** defines which accounts each kind of document posts to. Rules are grouped into **Issued documents**, **Received documents**, **Expense documents**, **Payments and differences** (payments without a document, exchange differences, rounding) and **Year-end closing** (income tax). Each rule shows the platform **Default**, the account **In effect for the entity** and **Where it posts**: the account the line really lands on in your chart of accounts. You can check the whole setup there before the first document exists. Click **Edit** to set your own account, for example `518.100` for **Purchased services**; **Restore default** returns to the platform value.
 
 For example, an issued invoice for services of 12 100 CZK including 21 % VAT posts with the default rules as Dr **Receivable from customer** 12 100, Cr **Revenue from services** 10 000, Cr **Output VAT** 2 100.
 
-Changes apply to documents posted from then on. To change a document already posted, open it and use **Repost**. An account without an analytic is completed from the VAT rate and the document context.
+Changes apply to documents posted from then on. To change a document already posted, open it and use **Repost**.
+
+### Synthetic accounts with analytics
+
+When a rule points to a synthetic account, its regular analytics decide where the line goes:
+
+| Regular analytics | Result |
+|---|---|
+| None | The line posts to the synthetic account itself. |
+| Exactly one | The line posts to that analytic, if **Post to a single sub-account automatically** is on in the entity profile. |
+| Several, or one with the switch off | Nothing can be posted until you choose one in the rule. |
+
+Some analytics are never picked automatically and do not block the synthetic account either, because they mean something else: analytics with a letter belong to another statement row (`311D` long-term receivables, `321D` long-term payables), non-deductible analytics such as `518.990` have a different tax treatment, and inactive accounts cannot be used. A chart where `311D` is the only analytic of `311` therefore posts issued invoices to `311`.
+
+Rules, bank rules and money accounts that point to an account that cannot be posted to are listed above the posting rules and reported by the monthly check.
+
+Payments of advance invoices use the advance accounts of the rules **VAT on advance received** and **VAT on advance paid**, so the advance and its tax document always meet on one account.
 
 ### Posting a single document
 
@@ -92,7 +108,7 @@ Open a payment to see **Matched documents** and the posting. You can:
 - **Match again** to recalculate matching.
 - **Ignore** a payment that should be neither matched nor posted, for example a transfer between your own accounts. An existing entry is reversed.
 
-The part of a payment that is not allocated to any document goes to the suspense account `395` until you or a bank rule decide where it belongs. Payments in a foreign currency post the exchange difference to exchange gain or loss.
+The part of a payment that is not allocated to any document goes to the account of the rule **Payment without a document** (`395` by default) until you or a bank rule decide where it belongs. Payments in a foreign currency post the exchange difference to exchange gain or loss.
 
 ## Bank rules
 
