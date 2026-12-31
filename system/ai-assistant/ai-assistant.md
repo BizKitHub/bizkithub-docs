@@ -88,7 +88,7 @@ AI supports the issues module in several ways:
 
 - **Assignment.** New tickets are assigned to the member whose description matches the topic. Fill in each member's AI description under **AI ticket assignment settings** in the issues module (or on the member's profile), for example "Handles invoicing and payment complaints." Members with an empty AI description are never picked.
 - **AI summary.** Each ticket can carry a short machine-generated summary of its description. It cannot be edited by hand.
-- **Draft an AI reply.** On a ticket detail, this button reads the ticket, the reporter's own profile, their orders and previous tickets, and the internal knowledge base, then leaves one **internal** draft reply as a comment. The customer never receives it by e-mail, and the ticket status, priority and assignee do not change. A member reviews the draft and decides whether to send a public reply. Tickets flagged as spam, as human-only, or already closed are skipped.
+- **Draft an AI reply.** On a ticket detail, this button reads the ticket, the reporter's own profile, their orders and previous tickets, and the internal knowledge base, then leaves one **internal** draft reply as a comment. The customer never receives it by e-mail, and the ticket status, priority and assignee do not change. A member reviews the draft and decides whether to send a public reply. Tickets flagged as human-only or already closed are skipped.
 - **Confirmation e-mails.** For tickets from your contact form, and for e-mails recognised as a support request, the platform can send the reporter a short AI-written confirmation that the ticket was received.
 
 ### AI agent runs
