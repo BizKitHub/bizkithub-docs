@@ -11,7 +11,7 @@ Knowledge base
 
 The **Knowledge base** holds your organisation's internal notes, procedures and answers: the things a new colleague would ask about and the AI assistant cannot know on its own. Typical entries are "How do we handle a complaint about a damaged parcel?", "Which supplier do we order packaging from?" or "What discount can a sales representative give without approval?".
 
-The AI assistant in the administration searches these entries when you ask about your organisation's own rules, and it uses them when it drafts replies to issues. The knowledge base is internal: it is not published on your website and is not used by the public API.
+The AI assistant in the administration searches these entries when you ask about your organisation's own rules, and it uses them when it drafts replies to issues. The knowledge base is not published on your website. There is one exception you switch on yourself: a [website chat assistant](/conversations-overview) answers customers from entries of the kind `Q/A pair`, so their content becomes public.
 
 ## When you would use it
 
@@ -30,7 +30,7 @@ Open **Knowledge Base** in the main menu of the administration. Every member of 
 
 | Kind | Use it for |
 |---|---|
-| `Q/A pair` | A question with its answer. Entries the assistant saves from a chat are always of this kind. |
+| `Q/A pair` | A question with its answer. Entries the assistant saves from a chat are always of this kind. The only kind a website chat assistant reads. |
 | `Note` | A short free-form note. This is the default kind. |
 | `Web chunk` | A passage copied from your public website. |
 | `Curated article` | A longer, hand-written article. |
@@ -121,6 +121,8 @@ The platform checks entries every few hours. To reset the period, select the ent
 - The assistant reads the whole entry before quoting it and tells you its approximate date. Entries written by a person rank higher than entries saved from a chat.
 - When sources disagree, the product documentation wins on how the platform works, your knowledge base wins on your own policy, and live records (orders, invoices, contacts) win on the current state of a record.
 - When the assistant prepares a reply to an [issue](/issue-overview) with **Draft an AI reply**, it searches the knowledge base and summarises the relevant entries. The result is an internal draft; nothing is sent to the customer.
+
+- A [website chat assistant](/conversations-overview) answers your customers only from `Q/A pair` entries. It leaves out entries saved from an AI chat and entries that mention a contact.
 
 Searching the knowledge base uses AI processing that counts towards your organisation's AI usage. Identical searches are reused for 24 hours.
 

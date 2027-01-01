@@ -59,7 +59,7 @@ A conversation can be marked as **problematic**. This is how a chatbot reports t
 - **Problematic conversation.** The whole thread is flagged. The list shows a red icon and a red title. The flag can be set and cleared again, for example when a later answer resolves the question.
 - **Problematic message.** One single answer is flagged. The list shows an amber warning icon next to the title, and the message itself is framed in red with a `Problematic message` badge. A message flag is permanent and cannot be removed.
 
-Flags are set by the integration that records the thread, not by the AI assistant in the administration.
+Flags are set by the integration that records the thread, or by your [website chat assistant](#website-chat-assistant) when it does not know the answer. The AI assistant in the administration does not set them.
 
 ## Working with the conversation list
 
@@ -135,7 +135,9 @@ The optional fields `inputTokens`, `outputTokens`, `model` and `toolCalls` fill 
 
 ### Example: let BizKitHub answer
 
-`POST /chat/ai-turn` sends a `question` to the AI assistant and returns its `answer`. Omit `roomId` to start a new thread; pass the returned `roomId` in the next call to continue it.
+`POST /chat/ai-turn` sends a `question` to the AI and returns its `answer`. Omit `roomId` to start a new thread; pass the returned `roomId` in the next call to continue it.
+
+What the AI knows depends on the `source`. When the source has an active [website chat assistant](#website-chat-assistant), the answer follows your instructions and your knowledge base. Without one the question goes to the AI model as it is: no instructions, no knowledge base, no earlier messages and no limits.
 
 ```bash
 curl -X POST "https://api.bizkithub.com/api/v1/chat/ai-turn?apiKey=YOUR_API_KEY" \
@@ -148,9 +150,81 @@ curl -X POST "https://api.bizkithub.com/api/v1/chat/ai-turn?apiKey=YOUR_API_KEY"
   "roomId": "ZUiVZuKwAaXNoT4nGUbnKR75",
   "userMessageId": "Hk2LpQ9rTz4XcV7bNm1sWe3D",
   "assistantMessageId": "Pa8YtR3kLm6QwE2zXc9vBn4F",
-  "answer": "On Saturdays we are open from 9:00 to 13:00."
+  "answer": "On Saturdays we are open from 9:00 to 13:00.",
+  "outcome": "answered",
+  "answered": true,
+  "grounded": true,
+  "needsHuman": false,
+  "knowledgeEntries": [{ "id": "Tz4XcV7bNm1sWe3DHk2LpQ9r", "question": "What are your opening hours?" }],
+  "usage": { "inputTokens": 2540, "outputTokens": 82, "totalTokens": 2622, "cached": false, "model": "gemini-2.5-flash" }
 }
 ```
+
+Without an assistant, `outcome`, `answered`, `grounded` and `needsHuman` are `null` and `knowledgeEntries` is empty.
+
+## Website chat assistant
+
+An assistant turns `POST /chat/ai-turn` into a customer chat that speaks for your organisation. You set it up once in the administration, and your website sends only what the customer wrote.
+
+### Set it up
+
+1. Fill the [knowledge base](/knowledge-base-overview) with entries of the kind `Q/A pair`. The assistant reads only this kind. Anyone on your website can learn what these entries contain, so keep internal information in notes.
+2. Open **Settings → AI → Website chat** and click **Add assistant**. You need the permission to change settings.
+3. Enter the **Chat source**: the same value your website sends as `source`, for example `web-chat`.
+4. Write the **Instructions**: tone, scope and rules, for example who should handle a complaint. Facts belong to the knowledge base.
+5. Set the sentences for an unknown answer and for a question that is not about your organisation, and the limits.
+6. Switch the assistant on and save. Try it on a separate source first, for example `web-chat-test`.
+
+### How it finds the answer
+
+- It searches your `Q/A pair` entries by words and by meaning, in any language, and gives the AI up to 12 best matches. A short follow-up such as "And in Brno?" is searched together with the previous question.
+- It uses entries with the status `Active` and `To verify`. Drafts and archived entries are never used, and neither are entries saved from an AI chat in the administration or entries that mention a contact. To use the content of such an entry, create a new one by hand.
+- It sees the last 10 messages of the thread.
+- It answers in the language of the question. Send the language of your website as `locale`; it is used when the question does not show its language.
+- The default model is `gemini-2.5-flash`.
+
+With **Answer only from the knowledge base** switched on, an answer that is not based on an entry, your instructions or the `context` is replaced by your sentence for an unknown answer.
+
+### What to send
+
+| Field | Meaning |
+|---|---|
+| `question` | Exactly what the customer wrote. |
+| `source` | The source of the assistant. A thread keeps the source it started with. |
+| `roomId` | The thread to continue. |
+| `locale` | Language of your website, for example `cs`. |
+| `context` | Facts about the customer for this answer, as an object of up to 4,000 characters, for example `{"signedIn": true, "purchasedProducts": ["Starter plan"]}`. The assistant reads it, but it is not shown as the customer's message. |
+| `externalUserRef` | Your identifier of the visitor. The hourly limit per visitor counts by it. |
+| `customerRealIp` | IP address of the visitor. The hourly limit per IP address needs it. |
+
+### What you get back
+
+| `outcome` | Meaning | `needsHuman` |
+|---|---|---|
+| `answered` | The assistant answered. `grounded` is `true` when the answer comes from the entries in `knowledgeEntries`. | `false` |
+| `unknown` | The answer is not known. `answer` holds your sentence, and the thread is marked as problematic. | `true` |
+| `off_topic` | The question is not about your organisation. `answer` holds your sentence. | `false` |
+| `handoff` | A person should take over: a complaint, a refund, or the customer asks for a person. | `true` |
+
+When `needsHuman` is `true`, offer an e-mail address, a phone number or a form. `POST /support/contact-form` creates an [issue](/issue-overview) and returns its key and a public page where the customer can follow it.
+
+Your sentences are translated into the language of the customer. A marker in square brackets, for example `[UNKNOWN]`, is returned unchanged, so your website can react to it.
+
+### Limits
+
+A question over a limit is refused before it is stored and before the AI is called, so it costs nothing.
+
+| Error | HTTP | Limit |
+|---|---|---|
+| `PUBLIC_CHAT_QUESTION_TOO_LONG` | 400 | Length of the question. |
+| `PUBLIC_CHAT_CONTEXT_TOO_LONG` | 400 | Size of `context`. |
+| `PUBLIC_CHAT_ROOM_LIMIT_REACHED` | 429 | Questions in one thread. Start a new one without `roomId`. |
+| `PUBLIC_CHAT_TOO_MANY_QUESTIONS` | 429 | Questions per hour of one visitor or from one IP address. |
+| `PUBLIC_CHAT_MONTHLY_BUDGET_REACHED` | 429 | Spend in the calendar month (UTC). It covers the answers, not their translation into other languages. |
+
+### Find what is missing
+
+Open a thread and expand the tool call below an answer: it lists the entries the assistant was offered and the ones it used. Threads with an unknown answer are marked as problematic, so the list shows which entries to add to the knowledge base.
 
 ### Errors
 
@@ -165,6 +239,6 @@ Check `state` before reading the response. A deleted thread also returns this er
 ## Related
 
 - [Team chat](/team-chat-overview): real-time chat between members of your organisation.
-- [Knowledge base](/knowledge-base-overview): the notes the AI assistant in the administration consults when it answers.
+- [Knowledge base](/knowledge-base-overview): the entries the AI assistant in the administration and your website chat assistant answer from.
 - [Contacts](/contact-overview): the customer records that own conversations.
 - [API keys](/api-key-overview): how to create the key the integration uses.
