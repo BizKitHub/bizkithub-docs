@@ -75,6 +75,8 @@ If a spam message does become a ticket, mark it as spam in its detail, in the co
 
 The organization overview e-mail tells how much spam was caught in the last 7 days and how many messages wait for a check. Messages are deleted 400 days after they got to the **Spam** tab.
 
+Spam does not fill the contact list either. An unknown sender becomes a contact only after the message is judged genuine. When you mark a ticket as spam, a contact that exists only because of it moves to the trash of the **Contacts** module. A contact with an order, an invoice, an account, a newsletter subscription, or another ticket always stays. The contact comes back by itself when a genuine message, order, or registration arrives from the same address.
+
 > 💡 Look into the **Spam** tab when a customer says they wrote to you and you cannot find the ticket.
 
 ## AI Workflow
