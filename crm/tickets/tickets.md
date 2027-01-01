@@ -64,13 +64,16 @@ A completion deadline can be set for a ticket, which is displayed in the detail 
 
 ## SPAM Filter
 
-Website contact forms and mailboxes also receive messages from bots and spammers. The system checks every such message before a ticket is created. A message recognized as spam never becomes a ticket: it gets no number, nobody is notified, and it is not part of the overview, search, or statistics. Refused form messages are listed in the **Spam** tab of the module, refused e-mails stay in **E-mails → Received**.
+Website contact forms and mailboxes also receive messages from bots and spammers. The system checks every such message before a ticket is created. A message recognized as spam never becomes a ticket: it gets no number, nobody is notified, and it is not part of the overview, search, or statistics. Refused form messages are listed in the **Spam** tab of the module, refused e-mails stay in **E-mails → Received**. The same check applies to replies written on the public ticket page: a reply recognized as spam goes to the **Spam** tab instead of the conversation.
 
 If a spam message does become a ticket, mark it as spam in its detail, in the context menu of the row, or in bulk. The ticket moves to the **Spam** tab and the sender does not learn about it.
 
 - **Mark as spam** moves the ticket to the **Spam** tab. Its texts, files, and number are kept, the conversation is kept as text. Tags, participants, and links to other tickets are deleted.
-- **Recover** in the **Spam** tab turns the message into a regular ticket. A former ticket gets its number back, a message that never was a ticket gets the next one. The same text is not refused again.
+- **Recover** in the **Spam** tab turns the message into a regular ticket. A former ticket gets its number back, a message that never was a ticket gets the next one, and a reply returns to the conversation of its ticket. The same text is not refused again.
+- **To check** shows the messages of the last 30 days that only the AI marked as spam. The number on the **Spam** tab tells how many there are. Recover the genuine ones and confirm the rest with **It is spam**, one by one or in bulk.
 - **Run AI workflow** in the context menu starts the AI processing by hand if the automatic processing was not enough.
+
+The organization overview e-mail tells how much spam was caught in the last 7 days and how many messages wait for a check. Messages are deleted 400 days after they got to the **Spam** tab.
 
 > 💡 Look into the **Spam** tab when a customer says they wrote to you and you cannot find the ticket.
 
