@@ -72,7 +72,25 @@ export type OrderItem = {
   productCode?: string;
   variantCode?: string;
   eventCode?: string;
+  event?: CalendarEvent;
   creditAmount?: number;
+};
+
+export type CalendarEvent = {
+  calendarId: string;
+  startTime: string;
+  endTime: string;
+  title: string;
+  description?: string;
+  agenda?: string;
+  url?: string;
+  notifyBefore?: string;
+  blockingTo?: string;
+  locationTitle?: string;
+  isAllDay?: boolean;
+  isBlocking?: boolean;
+  attendees?: { name: string; email?: string; phone?: string }[];
+  type?: string;
 };
 
 export type Customer = {
@@ -138,8 +156,41 @@ export type PublicOrderCreateResponse = {
 | `unit` | `string` | Unit of measure (e.g. `cm`, `l`, `g`) when the item is not counted in pieces. |
 | `productCode` | `string` | Unique product code from your catalog. Establishes a link to the product record and updates stock and reservations. |
 | `variantCode` | `string` | Unique variant code — required when the referenced product has variants. |
-| `eventCode` | `string` | Unique code of a calendar event the item represents (booking, class, ticket, …). |
+| `eventCode` | `string` | Unique code of an existing calendar event the item represents (booking, class, ticket, …). |
+| `event` | `CalendarEvent` | Calendar event to create together with the order and link to this item. See [Booking a time and ordering it in one call](#booking-a-time-and-ordering-it-in-one-call). Do not combine with `eventCode` in one item. |
 | `creditAmount` | `number` | Amount of customer credit to top up if the order is paid. |
+
+### Booking a time and ordering it in one call
+
+An item can carry an `event` object, the same one `POST /api/v1/calendar/add-event` accepts. The platform creates the event first, under the same rules as that endpoint (conflicts, blocking, archived calendars), then writes the order and links the two. You do not have to create the event in a separate call and clean it up when the order fails.
+
+```json
+{
+  "customer": { "email": "customer@example.com" },
+  "items": [
+    {
+      "label": "Personal training, 1 February 10:00",
+      "price": 290,
+      "event": {
+        "calendarId": "2WRp6X5rSqQa321EjHB2mxZz74u74H84",
+        "title": "Personal training",
+        "startTime": "2027-02-01T09:00:00.000Z",
+        "endTime": "2027-02-01T10:00:00.000Z",
+        "notifyBefore": "1h"
+      }
+    }
+  ]
+}
+```
+
+- **Everything or nothing.** When another event occupies one of the requested times, the call ends with `409` and the error code `PUBLIC_CALENDAR_EVENT_CONFLICT`. No order and no event stays active and no e-mail is sent. Load the free times again and let the customer pick another one.
+- **How long the time is held.** The event blocks its time until the order is paid, expires (`expirationDate`) or is cancelled. Set `expirationDate` so an abandoned checkout releases the time by itself.
+- **Attendee.** The customer of the order becomes the attendee. Send `attendees` to name somebody else, or an empty list for none.
+- **Event code.** The code of the created event is in `items[].eventCode` of `GET /api/v1/shop/order/detail?hash=…`.
+
+If you keep creating the event separately with `blockingTo` and link it by `eventCode`, the event is released once `blockingTo` passes without an order. An order that arrives later takes the time back if it is still free, otherwise it is rejected with the same `409`.
+
+A code for the door lock and the entry e-mail are issued only after the order is paid.
 
 ### Customer fields
 
@@ -181,20 +232,21 @@ When the request arrives, the platform executes a deterministic sequence of step
 6. **Newsletter subscription.** If the customer opted in (`customer.newsletter: true`), they are added to the organisation's newsletter list.
 7. **Order-number assignment.** A new unique order number is allocated within the target group's numbering series.
 8. **Default value assembly.** Any optional order fields not supplied by the caller are filled with the group's defaults.
-9. **Persistence attempt.** The row is inserted into the order storage. On rare number-collision failures the platform retries up to twenty times with a randomised 10–200 ms back-off before surfacing the error to the caller.
-10. **Internal and external identifiers.** Both the internal (numeric) and external (opaque hash) identifiers are assigned to the newly persisted order.
-11. **Base logging.** An audit-log entry recording the creation is written; further state changes append to the same log.
-12. **Workflow state recording.** The initial state is stored, and the state-history log is opened.
-13. **Line items.** Each `OrderItem` is persisted, together with the resolved product, variant, calendar-event and credit links where applicable.
-14. **Credit-debt handling.** If the customer has a negative credit balance, an extra order item is automatically appended so the debt is settled together with the order.
-15. **Total-price calculation.** The order total is computed from the items, the customer's available credits and the preferred payment method.
-16. **Total written.** The calculated total is persisted onto the order row.
-17. **Automatic credit payment.** If the order can be settled entirely from the customer's credit balance, the credits are deducted immediately and a corresponding order item is added for the credit application.
-18. **Confirmation e-mail.** A creation notification is enqueued to the customer using the organisation's default template for this event, routed through the platform e-mailer (see the [E-mailer](/emailer-overview) article).
-19. **Zero-total short-circuit.** If the final total is zero (typically because the whole order was paid in credits), the order is immediately marked as paid and the paid-order workflow — including its notifications — is executed.
-20. **Expiration scheduling.** If `expirationDate` was set and the order is unpaid, a background job is scheduled to cancel the order at that time if payment does not arrive first.
-21. **Tag writing.** Any `tags` supplied on the request are stored against the new order.
-22. **Response.** The `PublicOrderCreateResponse` is returned to the caller.
+9. **Calendar events.** Events sent in `items[].event` are created and their times blocked. A conflict rejects the whole call here.
+10. **Persistence attempt.** The row is inserted into the order storage. On rare number-collision failures the platform retries up to twenty times with a randomised 10–200 ms back-off before surfacing the error to the caller.
+11. **Internal and external identifiers.** Both the internal (numeric) and external (opaque hash) identifiers are assigned to the newly persisted order.
+12. **Base logging.** An audit-log entry recording the creation is written; further state changes append to the same log.
+13. **Workflow state recording.** The initial state is stored, and the state-history log is opened.
+14. **Line items.** Each `OrderItem` is persisted, together with the resolved product, variant, calendar-event and credit links where applicable.
+15. **Credit-debt handling.** If the customer has a negative credit balance, an extra order item is automatically appended so the debt is settled together with the order.
+16. **Total-price calculation.** The order total is computed from the items, the customer's available credits and the preferred payment method.
+17. **Total written.** The calculated total is persisted onto the order row.
+18. **Automatic credit payment.** If the order can be settled entirely from the customer's credit balance, the credits are deducted immediately and a corresponding order item is added for the credit application.
+19. **Confirmation e-mail.** A creation notification is enqueued to the customer using the organisation's default template for this event, routed through the platform e-mailer (see the [E-mailer](/emailer-overview) article).
+20. **Zero-total short-circuit.** If the final total is zero (typically because the whole order was paid in credits), the order is immediately marked as paid and the paid-order workflow — including its notifications — is executed.
+21. **Expiration scheduling.** If `expirationDate` was set and the order is unpaid, a background job is scheduled to cancel the order at that time if payment does not arrive first.
+22. **Tag writing.** Any `tags` supplied on the request are stored against the new order.
+23. **Response.** The `PublicOrderCreateResponse` is returned to the caller.
 
 The whole pipeline is idempotent from the caller's perspective in the sense that a second, materially identical request will produce a second, distinct order — order creation is not deduplicated by content. If you need at-most-once semantics for a specific integration, generate a stable idempotency key on your side and store it in the order's `tags` before checking whether the previous submission already succeeded.
 
